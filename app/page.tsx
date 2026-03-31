@@ -65,11 +65,11 @@ const REVIEWS = [
   },
 ];
 
-function cn(...classes) {
+function cn(...classes: string[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-function Badge({ children }) {
+function Badge({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm">
       {children}
@@ -77,7 +77,13 @@ function Badge({ children }) {
   );
 }
 
-function Card({ className = "", children }) {
+function Card({
+  className = "",
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div
       className={cn(
@@ -91,7 +97,19 @@ function Card({ className = "", children }) {
   );
 }
 
-function Button({ as = "button", href, onClick, children, variant = "solid" }) {
+function Button({
+  as = "button",
+  href,
+  onClick,
+  children,
+  variant = "solid",
+}: {
+  as?: "button" | "a";
+  href?: string;
+  onClick?: () => void;
+  children: React.ReactNode;
+  variant?: "solid" | "outline";
+}) {
   const base =
     "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-300";
   const styles =
@@ -99,15 +117,30 @@ function Button({ as = "button", href, onClick, children, variant = "solid" }) {
       ? "bg-emerald-600 text-white hover:bg-emerald-700"
       : "border border-slate-200 bg-white text-slate-900 hover:bg-slate-50";
 
-  const Comp = as;
+  if (as === "a") {
+    return (
+      <a href={href} className={cn(base, styles)}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Comp href={href} onClick={onClick} className={cn(base, styles)}>
-  {children}
-</Comp>
+    <button type="button" onClick={onClick} className={cn(base, styles)}>
+      {children}
+    </button>
   );
 }
 
-function SectionTitle({ kicker, title, desc }) {
+function SectionTitle({
+  kicker,
+  title,
+  desc,
+}: {
+  kicker?: string;
+  title: string;
+  desc?: string;
+}) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
       {kicker ? (
