@@ -1,13 +1,15 @@
 /**
- * GA4 click helpers. They do nothing unless NEXT_PUBLIC_GA_MEASUREMENT_ID
- * is a GA4 measurement id and gtag is on the page.
+ * GA4 click helpers. Events fire when the measurement id is a GA4 id
+ * and gtag is on the page. NEXT_PUBLIC_GA_MEASUREMENT_ID overrides the
+ * production default.
  */
 export type AnalyticsEvent = "phone_click" | "work_request_click" | "client_hub_click";
 
 const GA_MEASUREMENT_ID = /^G-[A-Za-z0-9]+$/;
+const DEFAULT_GA_MEASUREMENT_ID = "G-WXL239RT51";
 
 export function gaMeasurementId(): string | null {
-  const value = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
+  const value = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID).trim();
   return GA_MEASUREMENT_ID.test(value) ? value : null;
 }
 

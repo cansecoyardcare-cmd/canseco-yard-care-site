@@ -1,7 +1,7 @@
 import Script from "next/script";
 import { gaMeasurementId } from "@/lib/analytics";
 
-/** Loads GA4 only when NEXT_PUBLIC_GA_MEASUREMENT_ID is a G- measurement id. */
+/** Loads GA4 when the measurement id is a G- id (env override or production default). */
 export function GoogleAnalytics() {
   const measurementId = gaMeasurementId();
   if (!measurementId) return null;
