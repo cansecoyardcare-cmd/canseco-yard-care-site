@@ -1,71 +1,51 @@
 "use client";
-import React, { useMemo, useState } from "react";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, CheckCircle2, Leaf, Shovel, Hammer, Calendar, Star, ArrowRight } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  CheckCircle2,
+  Leaf,
+  Shovel,
+  Hammer,
+  ArrowRight,
+  Menu,
+  X,
+} from "lucide-react";
+import JobberWorkRequest from "@/components/jobber-work-request";
+import {
+  BRAND,
+  HOURS,
+  JOBBER,
+  SERVICE_CITIES,
+  SERVICES,
+  formatCityList,
+  getNavLinks,
+  type NavLink,
+} from "@/lib/site";
 
-// ✅ EDIT THESE (your real info)
-const BRAND = {
-  name: "Canseco Yard Care LLC",
-  tagline: "Yard Maintenance • Yard Construction • Reliable Local Service",
-  phoneDisplay: "(503) 953-4276",
-  phoneHref: "tel:+15039534276",
-  email: "info@cansecoyardcare.com",
-  serviceArea: "Portland Metro & surrounding cities",
-  primaryCity: "Woodburn, OR",
-};
+const SERVICE_ICONS = {
+  "Yard Maintenance": Leaf,
+  "Garden & Landscape Care": Shovel,
+  "Yard Construction": Hammer,
+} as const;
 
-const SERVICES = [
-  {
-    title: "Yard Maintenance",
-    Icon: Leaf,
-    bullets: [
-      "Weekly / bi-weekly mowing & edging",
-      "Hedge & shrub trimming",
-      "Seasonal cleanups",
-      "Leaf removal & haul-away",
-    ],
-  },
-  {
-    title: "Garden & Landscape Care",
-    Icon: Shovel,
-    bullets: [
-      "Weeding & bed maintenance",
-      "Mulch refresh & top dressing",
-      "Planting & removals",
-      "Low-maintenance landscape upgrades",
-    ],
-  },
-  {
-    title: "Yard Construction",
-    Icon: Hammer,
-    bullets: [
-      "Fences & gates",
-      "Paver walkways & patios",
-      "Retaining walls (small–medium)",
-      "Sod / Turf installation",
-    ],
-  },
+const PROJECTS = [
+  { title: "Pavers / walkway", note: "Walkways, patios, landing pads" },
+  { title: "Fences", note: "Cedar fences, repairs, replacements" },
+  { title: "Decks", note: "Deck construction" },
+  { title: "Retaining walls", note: "Small–medium walls, leveling" },
+  { title: "Maintenance lawn", note: "Mowing, edging, blowing, weeding" },
+  { title: "Yard cleanups", note: "Seasonal cleanups & haul-away" },
+  { title: "Garden refresh", note: "Mulch, plants, low-maintenance beds" },
 ];
 
-const REVIEWS = [
-  {
-    name: "Local Homeowner",
-    quote:
-      "They showed up on time, communicated clearly, and left everything looking sharp. Highly recommend.",
-  },
-  {
-    name: "Property Manager",
-    quote:
-      "Reliable maintenance and great attention to detail. Easy to work with and consistent results.",
-  },
-  {
-    name: "Repeat Client",
-    quote:
-      "From cleanup to a new walkway, the work was solid and the yard looks amazing.",
-  },
-];
+const FOCUSABLE = "a[href], button:not([disabled]), input, select, textarea";
 
-function cn(...classes: string[]) {
+function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
@@ -85,13 +65,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        "rounded-2xl border border-slate-200 bg-white shadow-sm",
-        "transition hover:shadow-md",
-        className
-      )}
-    >
+    <div className={cn("rounded-2xl border border-slate-200 bg-white shadow-sm", className)}>
       {children}
     </div>
   );
@@ -103,15 +77,25 @@ function Button({
   onClick,
   children,
   variant = "solid",
+  className = "",
+  type = "button",
+  disabled = false,
+  target,
+  rel,
 }: {
   as?: "button" | "a";
   href?: string;
   onClick?: () => void;
   children: React.ReactNode;
   variant?: "solid" | "outline";
+  className?: string;
+  type?: "button" | "submit";
+  disabled?: boolean;
+  target?: string;
+  rel?: string;
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-emerald-300";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-60";
   const styles =
     variant === "solid"
       ? "bg-emerald-600 text-white hover:bg-emerald-700"
@@ -119,14 +103,14 @@ function Button({
 
   if (as === "a") {
     return (
-      <a href={href} className={cn(base, styles)}>
+      <a href={href} onClick={onClick} target={target} rel={rel} className={cn(base, styles, className)}>
         {children}
       </a>
     );
   }
 
   return (
-    <button type="button" onClick={onClick} className={cn(base, styles)}>
+    <button type={type} onClick={onClick} disabled={disabled} className={cn(base, styles, className)}>
       {children}
     </button>
   );
@@ -148,141 +132,242 @@ function SectionTitle({
           <Badge>{kicker}</Badge>
         </div>
       ) : null}
-      <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-        {title}
-      </h2>
-      {desc ? (
-        <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-          {desc}
-        </p>
-      ) : null}
+      <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
+      {desc ? <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">{desc}</p> : null}
+    </div>
+  );
+}
+
+function Logo({ priority = false, className = "" }: { priority?: boolean; className?: string }) {
+  return (
+    <Image
+      src="/logo.png"
+      alt=""
+      width={256}
+      height={256}
+      sizes="(max-width: 640px) 48px, 64px"
+      priority={priority}
+      className={cn("h-12 w-12 shrink-0 rounded-full object-cover sm:h-16 sm:w-16", className)}
+    />
+  );
+}
+
+function NavAnchors({
+  links,
+  className,
+  onNavigate,
+}: {
+  links: NavLink[];
+  className: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <>
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          className={className}
+          onClick={onNavigate}
+          {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {link.label}
+        </a>
+      ))}
+    </>
+  );
+}
+
+function MobileMenu({
+  links,
+  onClose,
+}: {
+  links: NavLink[];
+  onClose: (restoreFocus: boolean) => void;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    const focusable = panel?.querySelectorAll<HTMLElement>(FOCUSABLE);
+    focusable?.[0]?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose(true);
+        return;
+      }
+      if (event.key !== "Tab" || !panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[60] lg:hidden">
+      <div className="absolute inset-0 bg-slate-900/50" onClick={() => onClose(true)} />
+      <div
+        ref={panelRef}
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mobile-menu-title"
+        className="absolute inset-y-0 right-0 flex w-[min(100%,22rem)] flex-col bg-white shadow-2xl"
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+          <p id="mobile-menu-title" className="text-sm font-extrabold text-slate-900">
+            {BRAND.name}
+          </p>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            aria-label="Close menu"
+            onClick={() => onClose(true)}
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="flex flex-col gap-1 overflow-y-auto px-3 py-3">
+          <NavAnchors
+            links={links}
+            onNavigate={() => onClose(false)}
+            className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          />
+        </nav>
+        <div className="grid gap-2 border-t border-slate-200 p-4">
+          <Button as="a" href={BRAND.phoneHref} variant="outline" className="w-full" onClick={() => onClose(false)}>
+            <Phone className="h-4 w-4" /> Call / Text
+          </Button>
+          <Button
+            as="a"
+            href={JOBBER.clientHubUrl}
+            variant="outline"
+            className="w-full"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onClose(false)}
+          >
+            Client Hub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </Button>
+          <Button as="a" href="#contact" className="w-full" onClick={() => onClose(false)}>
+            Get a Quote <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function CansecoYardCareSite() {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    address: "",
-    service: "Maintenance",
-    message: "",
-  })
-  
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const links = useMemo(() => getNavLinks(), []);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  async function submitQuote() {
-    setStatus("sending");
-    setErrorMsg("");
-  
-    try {
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-  
-      const raw = await res.text(); // read as text first (works for JSON or HTML)
-  
-      let json: any = null;
-      try {
-        json = JSON.parse(raw);
-      } catch {
-        // not JSON (likely an HTML error page)
-      }
-  
-      if (!res.ok) {
-        const serverMsg =
-          json?.error ||
-          (raw?.slice?.(0, 120) ? `Server returned: ${raw.slice(0, 120)}...` : "") ||
-          `Request failed (${res.status})`;
-        setStatus("error");
-        setErrorMsg(serverMsg);
-        return;
-      }
-  
-      if (!json?.ok) {
-        setStatus("error");
-        setErrorMsg(json?.error ?? "Something went wrong.");
-        return;
-      }
-  
-      setStatus("sent");
-    } catch (e: any) {
-      setStatus("error");
-      setErrorMsg(e?.message ?? "Network error. Please try again.");
-    }
-  };
+  const closeMenu = useCallback((restoreFocus = true) => {
+    if (restoreFocus) menuButtonRef.current?.focus();
+    setMenuOpen(false);
+  }, []);
 
-  const mailto = useMemo(() => {
-    const subject = encodeURIComponent(`Quote request — ${BRAND.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nAddress/City: ${form.address}\nService Needed: ${form.service}\n\nDetails:\n${form.message}`
-    );
-    return `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-  }, [form]);
-
-  const nav = [
-    { label: "Services", href: "#services" },
-    { label: "Projects", href: "#projects" },
-    { label: "Reviews", href: "#reviews" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#contact" },
-  ];
+  useEffect(() => {
+    if (!menuOpen) return;
+    const media = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (media.matches) closeMenu(false);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [menuOpen, closeMenu]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Background accents */}
       <div className="pointer-events-none fixed inset-0 -z-10">
         <div className="absolute left-1/2 top-[-10rem] h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-emerald-200/50 blur-3xl" />
         <div className="absolute right-[-10rem] top-[20rem] h-[24rem] w-[24rem] rounded-full bg-sky-200/40 blur-3xl" />
       </div>
 
-      {/* Header */}
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <a href="#top" className="flex items-center gap-3">
-          <div className="flex items-center justify-center">
-  <img
-    src="/cyclogo.png"
-    alt="Canseco Yard Care Logo"
-    className="h-16 w-16 rounded-full object-cover shadow-sm"
-  />
-</div>
-            <div className="leading-tight">
-              <div className="text-sm font-extrabold tracking-tight sm:text-base">
-                {BRAND.name}
-              </div>
-              <div className="text-xs text-slate-500">{BRAND.primaryCity}</div>
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
+          <a href="#top" className="flex min-w-0 flex-1 items-center gap-3 lg:flex-none">
+            <Logo priority className="shadow-sm" />
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-sm font-extrabold tracking-tight">{BRAND.name}</div>
+              <div className="truncate text-xs text-slate-500">{BRAND.primaryCity}</div>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            {nav.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className="text-sm font-medium text-slate-700 hover:text-slate-900"
-              >
-                {n.label}
-              </a>
-            ))}
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 lg:flex" aria-label="Primary">
+            <NavAnchors
+              links={links}
+              className="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            />
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Button as="a" href={BRAND.phoneHref} variant="outline">
-              <Phone className="h-4 w-4" /> Call / Text
-            </Button>
-            <Button as="a" href="#contact">
-              Get a Quote <ArrowRight className="h-4 w-4" />
-            </Button>
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={BRAND.phoneHref}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"
+              aria-label={`Call or text ${BRAND.phoneDisplay}`}
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <div className="hidden items-center gap-2 lg:flex">
+              <Button as="a" href={BRAND.phoneHref} variant="outline">
+                <Phone className="h-4 w-4" /> Call / Text
+              </Button>
+              <Button
+                as="a"
+                href={JOBBER.clientHubUrl}
+                variant="outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Client Hub
+                <span className="sr-only"> (opens in a new tab)</span>
+              </Button>
+              <Button as="a" href="#contact">
+                Get a Quote <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-haspopup="dialog"
+              onClick={() => (menuOpen ? closeMenu(true) : setMenuOpen(true))}
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Hero */}
+      {menuOpen ? (
+        <MobileMenu links={links} onClose={closeMenu} />
+      ) : null}
+
       <main id="top">
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-2">
@@ -299,7 +384,7 @@ export default function CansecoYardCareSite() {
                 transition={{ duration: 0.5 }}
                 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
               >
-                Portland Metro yard maintenance and yard construction you can rely on.
+                Yard maintenance and construction for Woodburn, Portland, and nearby Oregon cities.
               </motion.h1>
 
               <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -331,26 +416,29 @@ export default function CansecoYardCareSite() {
               </div>
 
               <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="text-sm">
                     <div className="font-semibold">Fast contact</div>
-                    <div className="text-slate-600">
-                      Call / Text <a className="underline" href={BRAND.phoneHref}>{BRAND.phoneDisplay}</a> or
-                      email <a className="underline" href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                    <div className="mt-1 text-slate-600">
+                      Call / Text{" "}
+                      <a className="font-medium text-slate-900 underline" href={BRAND.phoneHref}>
+                        {BRAND.phoneDisplay}
+                      </a>{" "}
+                      or email{" "}
+                      <a className="font-medium text-slate-900 underline" href={`mailto:${BRAND.email}`}>
+                        {BRAND.email}
+                      </a>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1 text-sm font-semibold">
-                      <Star className="h-4 w-4 text-amber-500" />
-                      <span>5.0</span>
-                      <span className="text-slate-500">(add your Google rating)</span>
-                    </div>
+                  <div className="text-sm sm:text-right">
+                    <div className="font-semibold">Hours</div>
+                    <div className="mt-1 text-slate-600">{HOURS.summary}</div>
+                    <div className="text-slate-500">{HOURS.sunday}</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Visual mock */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -358,40 +446,35 @@ export default function CansecoYardCareSite() {
               className="relative"
             >
               <Card className="overflow-hidden">
-                <div className="grid gap-0 lg:grid-cols-1">
-                  <div className="p-6">
-                    <div className="text-sm font-semibold text-slate-700">
-                      What we’re known for
-                    </div>
-                    <div className="mt-2 text-2xl font-extrabold tracking-tight">
-                      Maintenance that stays ahead + builds that last
-                    </div>
-                    <div className="mt-4 grid gap-3">
-                      {[
-                        { icon: Leaf, title: "Clean edges & crisp lines", desc: "Mow, edge, blow, and detail." },
-                        { icon: Shovel, title: "Beds & gardens", desc: "Weed control and clean beds." },
-                        { icon: Hammer, title: "Hardscape installs", desc: "Walkways, fences, retaining walls." },
-                      ].map((it) => (
-                        <div key={it.title} className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                          <div className="grid h-10 w-10 place-items-center rounded-xl bg-white shadow-sm">
-                            <it.icon className="h-5 w-5 text-emerald-700" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-bold">{it.title}</div>
-                            <div className="text-sm text-slate-600">{it.desc}</div>
-                          </div>
+                <div className="p-6">
+                  <div className="text-sm font-semibold text-slate-700">What we’re known for</div>
+                  <div className="mt-2 text-2xl font-extrabold tracking-tight">
+                    Maintenance that stays ahead + builds that last
+                  </div>
+                  <div className="mt-4 grid gap-3">
+                    {[
+                      { icon: Leaf, title: "Clean edges & crisp lines", desc: "Mow, edge, blow, and detail." },
+                      { icon: Shovel, title: "Beds & gardens", desc: "Weed control and clean beds." },
+                      { icon: Hammer, title: "Hardscape installs", desc: "Walkways, decks, fences, retaining walls." },
+                    ].map((item) => (
+                      <div key={item.title} className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
+                          <item.icon className="h-5 w-5 text-emerald-700" />
                         </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                      <Button as="a" href="#services">
-                        View Services <ArrowRight className="h-4 w-4" />
-                      </Button>
-                      <Button as="a" href="#projects" variant="outline">
-                        See Project Types
-                      </Button>
-                    </div>
+                        <div>
+                          <div className="text-sm font-bold">{item.title}</div>
+                          <div className="text-sm text-slate-600">{item.desc}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+                    <Button as="a" href="#services">
+                      View Services <ArrowRight className="h-4 w-4" />
+                    </Button>
+                    <Button as="a" href="#projects" variant="outline">
+                      See Project Types
+                    </Button>
                   </div>
                 </div>
               </Card>
@@ -418,8 +501,7 @@ export default function CansecoYardCareSite() {
           </div>
         </section>
 
-        {/* Services */}
-        <section id="services" className="border-t border-slate-200 bg-white">
+        <section id="services" className="scroll-mt-24 border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <SectionTitle
               kicker="What we do"
@@ -428,24 +510,27 @@ export default function CansecoYardCareSite() {
             />
 
             <div className="grid gap-6 md:grid-cols-3">
-              {SERVICES.map((s) => (
-                <Card key={s.title} className="p-6">
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50">
-                      <s.Icon className="h-6 w-6 text-emerald-700" />
+              {SERVICES.map((service) => {
+                const Icon = SERVICE_ICONS[service.title];
+                return (
+                  <Card key={service.title} className="p-6">
+                    <div className="flex items-center gap-3">
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50">
+                        <Icon className="h-6 w-6 text-emerald-700" />
+                      </div>
+                      <div className="text-lg font-extrabold">{service.title}</div>
                     </div>
-                    <div className="text-lg font-extrabold">{s.title}</div>
-                  </div>
-                  <ul className="mt-4 space-y-2 text-sm text-slate-700">
-                    {s.bullets.map((b) => (
-                      <li key={b} className="flex gap-2">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              ))}
+                    <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                      {service.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-2">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                );
+              })}
             </div>
 
             <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6">
@@ -469,29 +554,25 @@ export default function CansecoYardCareSite() {
           </div>
         </section>
 
-        {/* Projects / Gallery */}
-        <section id="projects" className="border-t border-slate-200 bg-white">
+        <section id="projects" className="scroll-mt-24 border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <SectionTitle
               kicker="Project types"
               title="Popular yard construction work"
-              desc="Here are some recent projects completed for homeowners across the Portland Metro area."
+              desc="Fences, decks, pavers, retaining walls, and maintenance for homes in Woodburn, Portland, and surrounding Oregon cities."
             />
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {[
-                { title: "Pavers / walkway", note: "Walkways, patios, landing pads" },
-                { title: "Fences", note: "Cedar fences, repairs, replacements" },
-                { title: "Retaining walls", note: "Small–medium walls, leveling" },
-                { title: "Maintenance lawn", note: "Mowing, edging, blowing, weeding" },
-                { title: "Yard cleanups", note: "Seasonal cleanups & haul-away" },
-                { title: "Garden refresh", note: "Mulch, plants, low-maintenance beds" },
-              ].map((p) => (
-                <Card key={p.title} className="overflow-hidden">
-                  <div className="aspect-[4/3] bg-gradient-to-br from-slate-100 to-slate-50" />
-                  <div className="p-5">
-                    <div className="text-sm font-extrabold">{p.title}</div>
-                    <div className="mt-1 text-sm text-slate-600">{p.note}</div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {PROJECTS.map((project) => (
+                <Card key={project.title} className="p-5">
+                  <div className="flex items-start gap-3">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50">
+                      <Hammer className="h-5 w-5 text-emerald-700" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-extrabold">{project.title}</div>
+                      <div className="mt-1 text-sm text-slate-600">{project.note}</div>
+                    </div>
                   </div>
                 </Card>
               ))}
@@ -499,38 +580,32 @@ export default function CansecoYardCareSite() {
           </div>
         </section>
 
-        {/* Reviews */}
-        <section id="reviews" className="border-t border-slate-200 bg-slate-50">
+        <section id="areas" className="scroll-mt-24 border-t border-slate-200 bg-slate-50">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <SectionTitle
-              kicker="Social proof"
-              title="Customers hire us because we’re consistent"
-              desc="Replace these with real Google reviews when you’re ready."
+              kicker="Service area"
+              title="Areas we serve"
+              desc="Canseco Yard Care LLC is based in Woodburn, Oregon and serves Portland and these surrounding cities."
             />
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {REVIEWS.map((r) => (
-                <Card key={r.name} className="p-6">
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 text-amber-500" />
-                    ))}
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700">“{r.quote}”</p>
-                  <div className="mt-4 text-sm font-semibold text-slate-900">— {r.name}</div>
-                </Card>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {SERVICE_CITIES.map((city) => (
+                <li
+                  key={city}
+                  className="flex min-h-12 items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800"
+                >
+                  {city}, OR
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="border-t border-slate-200 bg-white">
+        <section id="faq" className="scroll-mt-24 border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <SectionTitle
               kicker="FAQ"
               title="Common questions"
-              desc="Quick answers that help clients feel confident booking you."
+              desc="Quick answers before you request an estimate."
             />
 
             <div className="grid gap-6 md:grid-cols-2">
@@ -553,7 +628,7 @@ export default function CansecoYardCareSite() {
                 },
                 {
                   q: "What areas do you service?",
-                  a: "We serve the Portland Metro area and surrounding cities including Woodburn, Sherwood, Beaverton, and nearby communities.",
+                  a: `We are based in Woodburn, Oregon and serve ${formatCityList(SERVICE_CITIES)}.`,
                 },
                 {
                   q: "How much do yard maintenance services cost?",
@@ -562,100 +637,34 @@ export default function CansecoYardCareSite() {
               ].map((item) => (
                 <Card key={item.q} className="p-6">
                   <div className="text-sm font-extrabold">{item.q}</div>
-                  <div className="mt-2 text-sm text-slate-600">{item.a}</div>
+                  <div className="mt-2 text-sm leading-relaxed text-slate-600">{item.a}</div>
                 </Card>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Contact */}
-        <section id="contact" className="border-t border-slate-200 bg-slate-50">
+        <section id="contact" className="scroll-mt-24 border-t border-slate-200 bg-slate-50">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <SectionTitle
               kicker="Contact"
               title="Request a quote"
-              desc="Fill this out and it will open an email with the details pre-filled."
+              desc="Tell us about the work and we’ll follow up. Quote buttons on this page open the form below."
             />
 
-            <div className="grid gap-8 lg:grid-cols-2">
-              <Card className="p-6">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="grid gap-2 text-sm">
-                    <span className="font-semibold">Name</span>
-                    <input
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                      value={form.name}
-                      onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                      placeholder="Your name"
-                    />
-                  </label>
-                  <label className="grid gap-2 text-sm">
-                    <span className="font-semibold">Phone</span>
-                    <input
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                      value={form.phone}
-                      onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                      placeholder="(503) ..."
-                    />
-                  </label>
-                  <label className="grid gap-2 text-sm sm:col-span-2">
-                    <span className="font-semibold">Email</span>
-                    <input
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                      value={form.email}
-                      onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                      placeholder="you@example.com"
-                    />
-                  </label>
-                  <label className="grid gap-2 text-sm sm:col-span-2">
-                    <span className="font-semibold">Address / City</span>
-                    <input
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                      value={form.address}
-                      onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
-                      placeholder="Example: Sherwood, OR"
-                    />
-                  </label>
-                  <label className="grid gap-2 text-sm sm:col-span-2">
-                    <span className="font-semibold">Service needed</span>
-                    <select
-                      className="rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                      value={form.service}
-                      onChange={(e) => setForm((f) => ({ ...f, service: e.target.value }))}
-                    >
-                      <option>Maintenance</option>
-                      <option>Yard Cleanup</option>
-                      <option>Garden Maintenance</option>
-                      <option>Fence / Gate</option>
-                      <option>Pavers / Walkway</option>
-                      <option>Retaining Wall</option>
-                      <option>Other</option>
-                    </select>
-                  </label>
-                  <label className="grid gap-2 text-sm sm:col-span-2">
-                    <span className="font-semibold">Details</span>
-                    <textarea
-                      className="min-h-[120px] rounded-xl border border-slate-200 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-200"
-                      value={form.message}
-                      onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                      placeholder="Tell us what you want done (size, timeline, photos, access notes, etc.)"
-                    />
-                  </label>
+            <div className="grid items-start gap-8 lg:grid-cols-2">
+              <Card className="p-4 sm:p-6">
+                <div id="jobber-work-request">
+                  <JobberWorkRequest />
                 </div>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <Button as="a" href="#contact">
-                    Request a Quote <ArrowRight className="h-4 w-4" />
-                  </Button>
-                  <Button as="a" href={BRAND.phoneHref} variant="outline">
-                    <Phone className="h-4 w-4" /> Call / Text
-                  </Button>
-                </div>
-
-                <p className="mt-4 text-xs text-slate-500">
-                  Tip: Add your Google Business link and real photos for the biggest boost in bookings.
-                </p>
+                <a
+                  className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 underline"
+                  href={JOBBER.workRequestUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Having trouble with the form? Open our request form directly
+                </a>
               </Card>
 
               <div className="grid gap-6">
@@ -676,7 +685,7 @@ export default function CansecoYardCareSite() {
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-emerald-700" />
-                      <span>{BRAND.serviceArea}</span>
+                      <span>Based in {BRAND.primaryCity}. Serving Portland and surrounding Oregon cities.</span>
                     </div>
                   </div>
                 </Card>
@@ -684,8 +693,10 @@ export default function CansecoYardCareSite() {
                 <Card className="p-6">
                   <div className="text-lg font-extrabold">Hours</div>
                   <div className="mt-3 text-sm text-slate-600">
-                    Mon–Sat: 8:00am – 6:00pm<br />
-                    Sunday: Closed
+                    <div>
+                      {HOURS.daysLabel}: {HOURS.timeLabel}
+                    </div>
+                    <div>{HOURS.sunday}</div>
                   </div>
                 </Card>
 
@@ -693,16 +704,16 @@ export default function CansecoYardCareSite() {
                   <div className="text-lg font-extrabold">Next steps</div>
                   <ol className="mt-3 space-y-2 text-sm text-slate-700">
                     <li className="flex gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
-                      Share your address + what you want done
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      Share your address and what you want done
                     </li>
                     <li className="flex gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                       We schedule a walkthrough (if needed)
                     </li>
                     <li className="flex gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
-                      You receive a written estimate + timeline
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      You receive a written estimate and timeline
                     </li>
                   </ol>
                 </Card>
@@ -712,31 +723,36 @@ export default function CansecoYardCareSite() {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-  <img
-    src="/cyclogo.png"
-    alt="Canseco Yard Care Logo"
-    className="h-16 w-16 rounded-full object-cover"
-  />
-  <div>
-    <div className="text-sm font-extrabold">{BRAND.name}</div>
-    <div className="mt-1 text-sm text-slate-600">{BRAND.serviceArea}</div>
-  </div>
-</div>
-            <div className="flex flex-wrap gap-3">
-              {nav.map((n) => (
+            <div className="flex items-center gap-3">
+              <Logo />
+              <div>
+                <div className="text-sm font-extrabold">{BRAND.name}</div>
+                <div className="mt-1 text-sm text-slate-600">{BRAND.serviceArea}</div>
+                <div className="mt-1 text-sm text-slate-600">{HOURS.summary}</div>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3">
+              <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
+                <NavAnchors
+                  links={links}
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 hover:text-slate-900"
+                />
+              </nav>
+              <p className="text-sm text-slate-600">
+                Existing clients:{" "}
                 <a
-                  key={n.href}
-                  href={n.href}
-                  className="text-sm font-medium text-slate-700 hover:text-slate-900"
+                  className="inline-flex min-h-11 items-center font-semibold text-slate-900 underline"
+                  href={JOBBER.clientHubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {n.label}
+                  Client Hub
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
-              ))}
+              </p>
             </div>
           </div>
           <div className="mt-6 text-xs text-slate-500">
