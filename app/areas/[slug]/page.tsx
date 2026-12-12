@@ -72,7 +72,7 @@ export default async function AreaDetailPage({ params }: Props) {
           <section>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Services in {page.city}</h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              The same services we offer from Woodburn. Open a page for what that visit includes, then request a quote for the {page.city} property.
+              Open a page for what that visit includes, then request a quote for the {page.city} property.
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {SERVICE_PAGES.map((service) => (
@@ -121,7 +121,7 @@ export default async function AreaDetailPage({ params }: Props) {
           <QuotePanel
             placement={`area-${page.slug}`}
             title={`Quote a ${page.city} yard`}
-            body={`Name ${page.city} on the request and describe the work. We will confirm scheduling from Woodburn before anything is booked.`}
+            body={`Name ${page.city} on the request and describe the work. The written estimate includes the schedule before anything is booked.`}
           />
         </div>
       </div>

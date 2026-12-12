@@ -8,7 +8,7 @@ import { HOURS } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Service Areas | Canseco Yard Care LLC",
   description:
-    "Based in Woodburn, OR. City pages for Portland, Happy Valley, Beaverton, Tualatin, West Linn, and Sherwood. Also serving Aurora, Lake Oswego, Clackamas, and Milwaukie.",
+    "Yard care in Portland, Woodburn, Happy Valley, Beaverton, Tualatin, West Linn, and Sherwood. Also Aurora, Lake Oswego, Clackamas, and Milwaukie. Free estimates.",
   path: "/areas",
 });
 
@@ -24,7 +24,7 @@ export default function AreasPage() {
       breadcrumbs={crumbs}
       kicker="Service area"
       title="Areas we serve"
-      intro="Canseco Yard Care LLC is based in Woodburn, Oregon. The seven cities below have their own pages. Four more cities are on the list without a separate page, so this hub stays useful instead of repeating the same paragraph under every town name."
+      intro="These are the cities where Canseco Yard Care LLC takes on yard maintenance and construction. The seven below have their own pages. Four more are on the list without a separate page, so this hub stays useful instead of repeating the same paragraph under every town name."
       jsonLd={[
         breadcrumbJsonLd(siteUrl, crumbs),
         itemListJsonLd(
@@ -82,7 +82,7 @@ export default function AreasPage() {
         <div className="order-1 lg:sticky lg:top-24 lg:order-2 lg:self-start">
           <QuotePanel
             placement="areas-hub"
-            body="Tell us the city and the work. We schedule from Woodburn and send a written estimate before the job is booked."
+            body="Tell us the city and the work. You’ll get a written estimate before the job is booked."
           />
         </div>
       </div>

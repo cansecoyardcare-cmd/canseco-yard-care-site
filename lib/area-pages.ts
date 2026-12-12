@@ -17,19 +17,19 @@ export type AreaPage = {
 export const HUB_ONLY_AREAS: readonly { city: string; note: string }[] = [
   {
     city: "Aurora",
-    note: "Aurora is just north of our Woodburn base. Put Aurora on the quote form and we will confirm we can schedule the visit. It does not have its own page.",
+    note: "Mowing, cleanups, and construction for Aurora yards. Put Aurora on the quote form and we will confirm we can schedule the visit. It does not have its own page.",
   },
   {
     city: "Lake Oswego",
-    note: "Lake Oswego is on our service list between Portland and West Linn. Name it on the request. There is no separate city page.",
+    note: "Mowing, cleanups, fences, and pavers for Lake Oswego yards, between Portland and West Linn. Name Lake Oswego on the request. There is no separate city page.",
   },
   {
     city: "Clackamas",
-    note: "Clackamas is listed with our service area, near Happy Valley and Milwaukie. Add a neighborhood or cross street so we can judge the drive from Woodburn.",
+    note: "Mowing, bed care, and hardscape for Clackamas properties, near Happy Valley and Milwaukie. Add a neighborhood or cross street so the estimate matches the yard.",
   },
   {
     city: "Milwaukie",
-    note: "Milwaukie sits between Portland and the Clackamas area. It is on this list and does not have its own page. A quote request is how to ask about a property there.",
+    note: "Mowing, cleanups, and yard construction for Milwaukie properties, between Portland and Clackamas. It does not have its own page. A quote request is how to ask about a property there.",
   },
 ];
 
@@ -38,10 +38,10 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
     h1: "Yard care in Portland",
     metaTitle: "Yard Care in Portland, OR | Canseco Yard Care LLC",
     metaDescription:
-      "Yard maintenance and construction for Portland homes, scheduled from our base in Woodburn. Fences, decks, pavers, cleanups, and mowing routes. Free estimates.",
-    summary: "Maintenance routes and construction for Portland yards, scheduled from Woodburn.",
+      "Yard maintenance and construction for Portland homes. Fences, decks, pavers, cleanups, and mowing routes. Free estimates from Canseco Yard Care LLC.",
+    summary: "Mowing routes, cleanups, and construction for Portland yards, including fences, decks, and pavers.",
     intro:
-      "We take Portland yards from our base in Woodburn. The services are the same ones listed on the homepage: maintenance routes, one-time cleanups, garden beds, fences and gates, decks, paver walkways and patios, and small to medium retaining walls.",
+      "Portland yards can be a narrow front lawn or a larger lot. We handle maintenance routes, one-time cleanups, garden beds, fences and gates, decks, paver walkways and patios, and small to medium retaining walls.",
     sections: [
       {
         heading: "Portland lots are not one size",
@@ -87,10 +87,10 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
     h1: "Yard care in Happy Valley",
     metaTitle: "Yard Care in Happy Valley, OR | Canseco Yard Care LLC",
     metaDescription:
-      "Lawn care, cleanups, and hardscape for Happy Valley homes. Canseco Yard Care LLC is based in Woodburn and confirms each job with a written estimate.",
-    summary: "East-side visits for mowing, cleanups, beds, and hardscape, quoted from Woodburn.",
+      "Lawn care, cleanups, fences, and walkways for Happy Valley homes. Canseco Yard Care LLC confirms each job with a written estimate.",
+    summary: "Mowing, seasonal cleanups, bed care, fences, and walkways for Happy Valley yards.",
     intro:
-      "Happy Valley is on the east side of the Portland metro, in Clackamas County. We drive there from Woodburn for maintenance and for project work. We do not assume a standard lot size. The estimate follows your photos and, when we need them, a walkthrough.",
+      "Happy Valley is on the east side of the Portland metro, in Clackamas County. We mow, clean up beds, and build fences and walkways here. We do not assume a standard lot size. The estimate follows your photos and, when we need them, a walkthrough.",
     sections: [
       {
         heading: "What people ask for",
@@ -99,9 +99,9 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
         ],
       },
       {
-        heading: "Scheduling from Woodburn",
+        heading: "Scheduling",
         paragraphs: [
-          "Happy Valley is not next door to our base, so visits are planned into the week rather than added at the last minute. The written estimate includes when we can start. We are open Monday through Saturday, 8:00 AM to 6:00 PM, and closed Sunday.",
+          "The written estimate includes when we can start. We are open Monday through Saturday, 8:00 AM to 6:00 PM, and closed Sunday.",
         ],
       },
     ],
@@ -111,10 +111,10 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
     h1: "Yard care in Beaverton",
     metaTitle: "Yard Care in Beaverton, OR | Canseco Yard Care LLC",
     metaDescription:
-      "Maintenance routes and yard construction for Beaverton properties. Canseco Yard Care LLC schedules visits from Woodburn and sends a written estimate before work starts.",
-    summary: "West-side maintenance and construction, planned into a day from our Woodburn base.",
+      "Maintenance routes and yard construction for Beaverton properties. Canseco Yard Care LLC sends a written estimate before work starts.",
+    summary: "Mowing, cleanups, garden care, fences, decks, and pavers for Beaverton yards.",
     intro:
-      "Beaverton is in Washington County, west of Portland. We serve it from Woodburn, so a Beaverton visit is planned into a day instead of treated as a quick extra stop. Maintenance, cleanups, garden care, fences, decks, pavers, and small to medium walls are all available. Each one is described on its own service page.",
+      "Beaverton is in Washington County, west of Portland. Maintenance, cleanups, garden care, fences, decks, pavers, and small to medium walls are all available. Each one is described on its own service page.",
     sections: [
       {
         heading: "What to put on the form",
@@ -125,7 +125,7 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
       {
         heading: "Timing",
         paragraphs: [
-          "Because the drive from Woodburn is a real part of the day, we put the start window in the estimate instead of implying we can be there the next morning. Hours are Monday through Saturday, 8:00 AM to 6:00 PM. Sunday is closed.",
+          "The written estimate includes when we can start. Hours are Monday through Saturday, 8:00 AM to 6:00 PM. Sunday is closed.",
         ],
       },
     ],
@@ -135,10 +135,10 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
     h1: "Yard care in Tualatin",
     metaTitle: "Yard Care in Tualatin, OR | Canseco Yard Care LLC",
     metaDescription:
-      "Mowing, cleanups, fences, and pavers for Tualatin yards. Canseco Yard Care LLC is based in Woodburn. Hours are Monday–Saturday, 8:00 AM–6:00 PM.",
+      "Mowing, cleanups, fences, and pavers for Tualatin yards. Free estimates from Canseco Yard Care LLC. Monday–Saturday, 8:00 AM–6:00 PM.",
     summary: "South-metro mowing, cleanups, fences, and pavers, with neighborhood rules only if you send them.",
     intro:
-      "Tualatin is south of Portland, near Sherwood and Lake Oswego. Sherwood has its own page. Lake Oswego is on our service list without a separate page. We quote Tualatin properties from Woodburn using the same services as the rest of the area.",
+      "Tualatin is south of Portland, near Sherwood and Lake Oswego. Sherwood has its own page. Lake Oswego is on our service list without a separate page. We quote mowing, cleanups, garden care, fences, decks, pavers, and small to medium walls here.",
     sections: [
       {
         heading: "If your neighborhood has rules",
@@ -159,7 +159,7 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
     h1: "Yard care in West Linn",
     metaTitle: "Yard Care in West Linn, OR | Canseco Yard Care LLC",
     metaDescription:
-      "Yard care and small to medium retaining walls for West Linn properties, plus fences, decks, and pavers. Estimates from Canseco Yard Care LLC in Woodburn.",
+      "Yard care and small to medium retaining walls for West Linn properties, plus fences, decks, and pavers. Free estimates from Canseco Yard Care LLC.",
     summary: "Clackamas County visits, including small to medium walls where a yard actually slopes.",
     intro:
       "West Linn is in Clackamas County, along the Willamette, south of Lake Oswego. We include it with Tualatin and Portland in the service area. Some yards here are flat and some are not. The photos decide whether a retaining wall is even part of the conversation.",
@@ -183,10 +183,10 @@ const AREA_PAGE_CONTENT: Record<AreaSlug, Omit<AreaPage, "slug" | "href" | "city
     h1: "Yard care in Sherwood",
     metaTitle: "Yard Care in Sherwood, OR | Canseco Yard Care LLC",
     metaDescription:
-      "Sherwood lawn routes, seasonal cleanups, and yard construction from Canseco Yard Care LLC in Woodburn. Free estimates. Sunday is closed.",
-    summary: "South of Tualatin, close enough to Woodburn for routes and for construction quotes.",
+      "Sherwood lawn routes, seasonal cleanups, and yard construction from Canseco Yard Care LLC. Free estimates. Sunday is closed.",
+    summary: "Mowing routes, seasonal cleanups, and construction south of Tualatin, including fences, decks, and pavers.",
     intro:
-      "Sherwood is in Washington County, south of Tualatin, and it is one of the cities already named on our homepage. Maintenance routes, seasonal cleanups, garden care, and construction — fences, decks, pavers, and small to medium walls — are all available. We are based in Woodburn.",
+      "Sherwood is in Washington County, south of Tualatin. Maintenance routes, seasonal cleanups, garden care, and construction — fences, decks, pavers, and small to medium walls — are all available.",
     sections: [
       {
         heading: "Asking for an estimate",
