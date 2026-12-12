@@ -98,12 +98,12 @@ export const SEO = {
 } as const;
 
 /**
- * Jobber links the owner has actually sent.
- * clientHubUrl stays empty until they paste the Client Hub login URL.
- * Do not invent that URL.
+ * Jobber links the owner sent. Do not replace these with guessed URLs.
+ * Client Hub is a header/mobile/footer button, not a center-nav item.
  */
 export const JOBBER = {
-  clientHubUrl: "",
+  clientHubUrl:
+    "https://clienthub.getjobber.com/client_hubs/3047a571-cc89-414e-9413-5c8c7bdc0dbb/login/new?source=share_login",
   workRequestUrl:
     "https://clienthub.getjobber.com/hubs/3047a571-cc89-414e-9413-5c8c7bdc0dbb/public/requests/5413436/new",
   containerId: "3047a571-cc89-414e-9413-5c8c7bdc0dbb-5413436",
@@ -127,14 +127,6 @@ export function getNavLinks(): NavLink[] {
     { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
   ];
-
-  if (JOBBER.clientHubUrl) {
-    links.push({
-      label: "Client Hub",
-      href: JOBBER.clientHubUrl,
-      external: true,
-    });
-  }
 
   return links;
 }

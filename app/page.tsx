@@ -257,6 +257,18 @@ function MobileMenu({
           <Button as="a" href={BRAND.phoneHref} variant="outline" className="w-full" onClick={() => onClose(false)}>
             <Phone className="h-4 w-4" /> Call / Text
           </Button>
+          <Button
+            as="a"
+            href={JOBBER.clientHubUrl}
+            variant="outline"
+            className="w-full"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onClose(false)}
+          >
+            Client Hub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </Button>
           <Button as="a" href="#contact" className="w-full" onClick={() => onClose(false)}>
             Get a Quote <ArrowRight className="h-4 w-4" />
           </Button>
@@ -321,6 +333,16 @@ export default function CansecoYardCareSite() {
             <div className="hidden items-center gap-2 lg:flex">
               <Button as="a" href={BRAND.phoneHref} variant="outline">
                 <Phone className="h-4 w-4" /> Call / Text
+              </Button>
+              <Button
+                as="a"
+                href={JOBBER.clientHubUrl}
+                variant="outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Client Hub
+                <span className="sr-only"> (opens in a new tab)</span>
               </Button>
               <Button as="a" href="#contact">
                 Get a Quote <ArrowRight className="h-4 w-4" />
@@ -712,12 +734,26 @@ export default function CansecoYardCareSite() {
                 <div className="mt-1 text-sm text-slate-600">{HOURS.summary}</div>
               </div>
             </div>
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
-              <NavAnchors
-                links={links}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 hover:text-slate-900"
-              />
-            </nav>
+            <div className="flex flex-col gap-3">
+              <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
+                <NavAnchors
+                  links={links}
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 hover:text-slate-900"
+                />
+              </nav>
+              <p className="text-sm text-slate-600">
+                Existing clients:{" "}
+                <a
+                  className="inline-flex min-h-11 items-center font-semibold text-slate-900 underline"
+                  href={JOBBER.clientHubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Client Hub
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </div>
           </div>
           <div className="mt-6 text-xs text-slate-500">
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
