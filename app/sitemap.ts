@@ -10,6 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: path === "/" ? siteUrl : `${siteUrl}${path}`,
     lastModified,
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : path === "/services" || path === "/areas" ? 0.8 : 0.7,
+    priority: sitemapPriority(path),
   }));
+}
+
+function sitemapPriority(path: string): number {
+  if (path === "/") return 1;
+  if (path === "/es") return 0.9;
+  if (path === "/services" || path === "/areas") return 0.8;
+  return 0.7;
 }

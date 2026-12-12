@@ -5,9 +5,14 @@ export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-export function Badge({ children }: { children: ReactNode }) {
+export function Badge({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm">
+    <span
+      className={cn(
+        "inline-flex max-w-full items-center rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-left text-xs font-medium leading-5 text-slate-700 shadow-sm",
+        className,
+      )}
+    >
       {children}
     </span>
   );

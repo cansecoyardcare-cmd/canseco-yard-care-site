@@ -16,6 +16,34 @@ function isCurrent(href: string, pathname: string) {
   return false;
 }
 
+function isSpanishPath(pathname: string) {
+  return pathname === "/es" || pathname.startsWith("/es/");
+}
+
+function LanguageLink({
+  pathname,
+  className,
+  onNavigate,
+}: {
+  pathname: string;
+  className: string;
+  onNavigate?: () => void;
+}) {
+  const spanish = isSpanishPath(pathname);
+
+  return (
+    <Link
+      href={spanish ? "/" : "/es"}
+      hrefLang={spanish ? "en" : "es"}
+      lang={spanish ? "en" : "es"}
+      className={className}
+      onClick={onNavigate}
+    >
+      {spanish ? "English" : "Español"}
+    </Link>
+  );
+}
+
 function NavAnchors({
   links,
   pathname,
@@ -124,6 +152,13 @@ function MobileMenu({
             onNavigate={() => onClose(false)}
             className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 aria-[current=page]:bg-emerald-50 aria-[current=page]:text-emerald-900"
           />
+          <div className="mt-2 border-t border-slate-200 pt-2">
+            <LanguageLink
+              pathname={pathname}
+              onNavigate={() => onClose(false)}
+              className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            />
+          </div>
         </nav>
         <div className="grid gap-2 border-t border-slate-200 p-4">
           <Button
@@ -209,9 +244,17 @@ export function SiteHeader() {
             pathname={pathname}
             className="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 aria-[current=page]:text-emerald-800"
           />
+          <LanguageLink
+            pathname={pathname}
+            className="whitespace-nowrap text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+          />
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageLink
+            pathname={pathname}
+            className="inline-flex h-11 items-center whitespace-nowrap rounded-xl px-1.5 text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"
+          />
           <a
             href={BRAND.phoneHref}
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"

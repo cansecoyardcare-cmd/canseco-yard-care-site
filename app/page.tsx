@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Hammer, Leaf, Mail, MapPin, Phone, Shovel } from "lucide-react";
 import JobberWorkRequest from "@/components/jobber-work-request";
 import { SocialLinks } from "@/components/social-links";
+import { CcbLink } from "@/components/ccb-link";
 import { Badge, Button, Card, SectionTitle } from "@/components/ui";
 import { trackEvent } from "@/lib/analytics";
 import { cityPageHref } from "@/lib/routes";
@@ -13,6 +14,7 @@ import {
   BRAND,
   HOURS,
   JOBBER,
+  LICENSE_TRUST,
   SERVICES,
   formatCityList,
 } from "@/lib/site";
@@ -49,7 +51,11 @@ export default function CansecoYardCareSite() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <div className="mb-4 flex flex-wrap gap-2">
-              <Badge>Licensed Bonded Insured</Badge>
+              <Badge className="whitespace-normal">
+                {LICENSE_TRUST.en}
+                {" · "}
+                <CcbLink />
+              </Badge>
               <Badge>Free estimates</Badge>
               <Badge>{BRAND.serviceArea}</Badge>
             </div>
@@ -318,7 +324,12 @@ export default function CansecoYardCareSite() {
               },
               {
                 q: "Are you licensed and insured?",
-                a: "Yes, we are fully licensed and insured for residential yard maintenance and small construction projects.",
+                a: (
+                  <>
+                    Yes. We are licensed, bonded, and insured for residential yard maintenance and the construction
+                    work listed on this site. <CcbLink />.
+                  </>
+                ),
               },
               {
                 q: "Do you haul away debris and green waste?",

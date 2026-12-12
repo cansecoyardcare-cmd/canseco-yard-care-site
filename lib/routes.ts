@@ -35,10 +35,11 @@ export function cityPageHref(city: string): string {
   return match ? areaHref(match.slug) : "/areas#more-cities";
 }
 
-/** Paths for the sitemap. Home, hubs, and every dedicated service and city page. */
+/** Paths for the sitemap. Home, Spanish landing page, hubs, and every dedicated service and city page. */
 export function indexablePaths(): string[] {
   return [
     "/",
+    "/es",
     "/services",
     "/areas",
     ...SERVICE_ROUTES.map((route) => serviceHref(route.slug)),
