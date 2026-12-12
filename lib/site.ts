@@ -1,7 +1,6 @@
 /**
  * Public business facts already used on the site.
  * Do not add a street address, license numbers, prices, or review scores.
- * Jobber URLs stay empty until the owner sends them.
  */
 export const BRAND = {
   name: "Canseco Yard Care LLC",
@@ -46,6 +45,31 @@ export const SERVICE_CITIES = [
   "Aurora",
   "Lake Oswego",
   "Clackamas",
+] as const;
+
+/** Listed on /areas. No dedicated page. Aurora, Lake Oswego, and Clackamas are already in SERVICE_CITIES. */
+export const MORE_SERVICE_CITIES = ["Milwaukie"] as const;
+
+export const ALL_SERVICE_CITIES = [...SERVICE_CITIES, ...MORE_SERVICE_CITIES] as const;
+
+/**
+ * Profiles from the business Linktree (linktr.ee/cansecoyardcare), which links
+ * to cansecoyardcare.com and uses the company logo. Facebook resolves to the
+ * page with this phone and email. Do not add any other social URL.
+ */
+export const SOCIAL_LINKS = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61588535803405",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/cansecoyardcare_llc",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@canseco.yard.care.llc",
+  },
 ] as const;
 
 export const SERVICES = [
@@ -120,15 +144,13 @@ export type NavLink = {
 };
 
 export function getNavLinks(): NavLink[] {
-  const links: NavLink[] = [
-    { label: "Services", href: "#services" },
-    { label: "Projects", href: "#projects" },
-    { label: "Areas", href: "#areas" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#contact" },
+  return [
+    { label: "Services", href: "/services" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Areas", href: "/areas" },
+    { label: "FAQ", href: "/#faq" },
+    { label: "Contact", href: "/#contact" },
   ];
-
-  return links;
 }
 
 export function formatCityList(cities: readonly string[]): string {

@@ -1,16 +1,18 @@
-import {
-  BRAND,
-  HOURS,
-  SCHEMA_SERVICES,
-  SEO,
-  SERVICE_CITIES,
-} from "./site";
+import type { Metadata } from "next";
+import { ALL_SERVICE_CITIES, BRAND, HOURS, SCHEMA_SERVICES, SEO, SOCIAL_LINKS } from "./site";
 
 /**
  * Production site. www.cansecoyardcare.com already serves this project
  * (the apex host redirects there). Override with NEXT_PUBLIC_SITE_URL if needed.
  */
 export const PRODUCTION_SITE_URL = "https://www.cansecoyardcare.com";
+
+const OG_IMAGE = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Canseco Yard Care LLC — landscaping in Woodburn, Portland, and surrounding Oregon cities",
+} as const;
 
 function withHttps(hostOrUrl: string): string {
   const trimmed = hostOrUrl.trim().replace(/\/$/, "");
@@ -29,14 +31,64 @@ export function getSiteUrl(): string {
     return withHttps(process.env.VERCEL_URL);
   }
 
-  if (
-    process.env.VERCEL_ENV === "production" &&
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ) {
+  if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     return withHttps(process.env.VERCEL_PROJECT_PRODUCTION_URL);
   }
 
   return PRODUCTION_SITE_URL;
+}
+
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: path,
+      siteName: BRAND.name,
+      title,
+      description,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [OG_IMAGE.url],
+    },
+  };
+}
+
+export function areaServedJsonLd(cities: readonly string[] = ALL_SERVICE_CITIES) {
+  return cities.map((city) => ({
+    "@type": "City",
+    name: city,
+    containedInPlace: {
+      "@type": "State",
+      name: "Oregon",
+    },
+  }));
+}
+
+export function openingHoursJsonLd() {
+  return [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...HOURS.days],
+      opens: HOURS.opens,
+      closes: HOURS.closes,
+    },
+  ];
 }
 
 /**
@@ -55,6 +107,7 @@ export function businessJsonLd(siteUrl: string) {
     email: BRAND.email,
     image: `${siteUrl}/og.png`,
     logo: `${siteUrl}/logo.png`,
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
     address: {
       "@type": "PostalAddress",
       addressLocality: BRAND.locality,
@@ -62,27 +115,13 @@ export function businessJsonLd(siteUrl: string) {
       addressCountry: BRAND.country,
     },
     areaServed: [
-      ...SERVICE_CITIES.map((city) => ({
-        "@type": "City",
-        name: city,
-        containedInPlace: {
-          "@type": "State",
-          name: "Oregon",
-        },
-      })),
+      ...areaServedJsonLd(),
       {
         "@type": "State",
         name: "Oregon",
       },
     ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [...HOURS.days],
-        opens: HOURS.opens,
-        closes: HOURS.closes,
-      },
-    ],
+    openingHoursSpecification: openingHoursJsonLd(),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Landscaping and yard care",
@@ -94,6 +133,49 @@ export function businessJsonLd(siteUrl: string) {
         },
       })),
     },
+  };
+}
+
+export function breadcrumbJsonLd(siteUrl: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? siteUrl : `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function serviceJsonLd(
+  siteUrl: string,
+  service: { name: string; description: string; path: string; cities?: readonly string[] },
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    description: service.description,
+    url: `${siteUrl}${service.path}`,
+    provider: { "@id": `${siteUrl}/#business` },
+    areaServed: areaServedJsonLd(service.cities),
+    hoursAvailable: openingHoursJsonLd(),
+  };
+}
+
+export function itemListJsonLd(siteUrl: string, name: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: `${siteUrl}${item.path}`,
+    })),
   };
 }
 
