@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { LicenseTrust } from "@/components/ccb-link";
 import { QuotePanel } from "@/components/quote-panel";
 import { Subpage } from "@/components/subpage";
+import { Badge } from "@/components/ui";
 import { SERVICE_PAGES } from "@/lib/service-pages";
 import { breadcrumbJsonLd, getSiteUrl, itemListJsonLd, pageMetadata } from "@/lib/seo";
+import { LICENSE_TRUST } from "@/lib/site";
 
 const MAINTENANCE = ["yard-maintenance", "yard-cleanup", "garden-maintenance"] as const;
 const CONSTRUCTION = ["decks", "fences-and-gates", "pavers-and-walkways", "retaining-walls"] as const;
@@ -44,6 +47,12 @@ export default function ServicesPage() {
         ),
       ]}
     >
+      <div className="mt-8">
+        <Badge className="whitespace-normal">
+          <LicenseTrust prefix={LICENSE_TRUST.en} />
+        </Badge>
+      </div>
+
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
         <div className="order-2 space-y-12 lg:order-1">
           <section id="maintenance">

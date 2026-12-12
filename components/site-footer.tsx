@@ -2,8 +2,9 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { LicenseTrust } from "@/components/ccb-link";
 import { trackEvent } from "@/lib/analytics";
-import { BRAND, HOURS, JOBBER, getNavLinks } from "@/lib/site";
+import { BRAND, HOURS, JOBBER, LICENSE_TRUST, getNavLinks } from "@/lib/site";
 import { Logo } from "@/components/ui";
 import { SocialLinks } from "@/components/social-links";
 
@@ -21,6 +22,9 @@ export function SiteFooter() {
               <div className="mt-1 text-sm text-slate-600">{BRAND.serviceArea}</div>
               <div className="mt-1 text-sm text-slate-600">
                 {HOURS.summary}. {HOURS.sunday}
+              </div>
+              <div className="mt-2 text-sm text-slate-700">
+                <LicenseTrust prefix={LICENSE_TRUST.en} />
               </div>
             </div>
           </div>

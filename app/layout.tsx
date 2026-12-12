@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { businessJsonLd, getSiteUrl, jsonLdScript } from "@/lib/seo";
+import { HREFLANG, businessJsonLd, getSiteUrl, jsonLdScript } from "@/lib/seo";
 import { SEO } from "@/lib/site";
 import "./globals.css";
 
@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   applicationName: "Canseco Yard Care LLC",
   alternates: {
     canonical: "/",
+    languages: {
+      en: HREFLANG.en,
+      es: HREFLANG.es,
+    },
   },
   openGraph: {
     type: "website",

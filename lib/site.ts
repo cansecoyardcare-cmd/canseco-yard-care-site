@@ -1,6 +1,8 @@
 /**
  * Public business facts already used on the site.
- * Do not add a street address, license numbers, prices, or review scores.
+ * Do not add a street address, an Oregon LCB number, prices, or review scores.
+ * The only license number that may be published is the verified Oregon CCB below.
+ * Do not advertise irrigation repair or new tree and landscape planting.
  */
 export const BRAND = {
   name: "Canseco Yard Care LLC",
@@ -14,6 +16,21 @@ export const BRAND = {
   locality: "Woodburn",
   region: "OR",
   country: "US",
+} as const;
+
+/**
+ * Oregon CCB license verified active for Canseco Yard Care LLC
+ * (Residential General Contractor). Do not add an LCB number.
+ */
+export const CCB = {
+  number: "221313",
+  label: "Oregon CCB #221313",
+  href: "https://search.ccb.state.or.us/search/search_result.aspx?id=221313",
+} as const;
+
+export const LICENSE_TRUST = {
+  en: "Licensed, Bonded & Insured",
+  es: "Con licencia, fianza y seguro",
 } as const;
 
 export const HOURS = {

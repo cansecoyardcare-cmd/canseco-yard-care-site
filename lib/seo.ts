@@ -7,6 +7,12 @@ import { ALL_SERVICE_CITIES, BRAND, HOURS, SCHEMA_SERVICES, SEO, SOCIAL_LINKS } 
  */
 export const PRODUCTION_SITE_URL = "https://www.cansecoyardcare.com";
 
+/** English homepage and Spanish landing page. Other URLs are English-only. */
+export const HREFLANG = {
+  en: "/",
+  es: "/es",
+} as const;
+
 const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
@@ -42,29 +48,40 @@ export function pageMetadata({
   title,
   description,
   path,
+  locale = "en_US",
+  languages,
+  imageAlt,
 }: {
   title: string;
   description: string;
   path: string;
+  locale?: string;
+  languages?: Record<string, string>;
+  imageAlt?: string;
 }): Metadata {
+  const image = imageAlt ? { ...OG_IMAGE, alt: imageAlt } : OG_IMAGE;
+
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(languages ? { languages } : {}),
+    },
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale,
       url: path,
       siteName: BRAND.name,
       title,
       description,
-      images: [OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE.url],
+      images: [image.url],
     },
   };
 }
