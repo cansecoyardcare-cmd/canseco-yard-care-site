@@ -98,16 +98,19 @@ export const SEO = {
 } as const;
 
 /**
- * Drop the owner's Jobber links here on the follow-up.
- * Leave both strings empty until those exact URLs arrive — do not invent them.
- *
- * - clientHubUrl: Jobber Client Hub. Shown in the header, mobile menu, and footer when set.
- * - workRequestUrl: Jobber Work Request link. Shown in the contact section when set.
- *   An embed snippet (not just a URL) belongs in #jobber-work-request on the contact section.
+ * Jobber links the owner has actually sent.
+ * clientHubUrl stays empty until they paste the Client Hub login URL.
+ * Do not invent that URL.
  */
 export const JOBBER = {
   clientHubUrl: "",
-  workRequestUrl: "",
+  workRequestUrl:
+    "https://clienthub.getjobber.com/hubs/3047a571-cc89-414e-9413-5c8c7bdc0dbb/public/requests/5413436/new",
+  containerId: "3047a571-cc89-414e-9413-5c8c7bdc0dbb-5413436",
+  stylesheetHref: "https://d3ey4dbjkt2f6s.cloudfront.net/assets/external/work_request_embed.css",
+  scriptSrc: "https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js",
+  formUrl:
+    "https://clienthub.getjobber.com/client_hubs/3047a571-cc89-414e-9413-5c8c7bdc0dbb/public/work_request/embedded_work_request_form?form_id=5413436",
 } as const;
 
 export type NavLink = {

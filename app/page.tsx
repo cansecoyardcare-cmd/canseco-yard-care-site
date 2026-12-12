@@ -15,6 +15,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import JobberWorkRequest from "@/components/jobber-work-request";
 import {
   BRAND,
   HOURS,
@@ -44,27 +45,8 @@ const PROJECTS = [
 
 const FOCUSABLE = "a[href], button:not([disabled]), input, select, textarea";
 
-type QuoteResponse = {
-  ok?: boolean;
-  error?: string;
-};
-
 function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
-}
-
-function parseQuoteResponse(raw: string): QuoteResponse | null {
-  try {
-    const value: unknown = JSON.parse(raw);
-    if (!value || typeof value !== "object") return null;
-    const record = value as Record<string, unknown>;
-    return {
-      ok: typeof record.ok === "boolean" ? record.ok : undefined,
-      error: typeof record.error === "string" ? record.error : undefined,
-    };
-  } catch {
-    return null;
-  }
 }
 
 function Badge({ children }: { children: React.ReactNode }) {
@@ -278,19 +260,6 @@ function MobileMenu({
           <Button as="a" href="#contact" className="w-full" onClick={() => onClose(false)}>
             Get a Quote <ArrowRight className="h-4 w-4" />
           </Button>
-          {JOBBER.workRequestUrl ? (
-            <Button
-              as="a"
-              href={JOBBER.workRequestUrl}
-              variant="outline"
-              className="w-full"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => onClose(false)}
-            >
-              Request work online
-            </Button>
-          ) : null}
         </div>
       </div>
     </div>
@@ -301,16 +270,6 @@ export default function CansecoYardCareSite() {
   const links = useMemo(() => getNavLinks(), []);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    address: "",
-    service: "Maintenance",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
 
   const closeMenu = useCallback((restoreFocus = true) => {
     if (restoreFocus) menuButtonRef.current?.focus();
@@ -326,77 +285,6 @@ export default function CansecoYardCareSite() {
     media.addEventListener("change", onChange);
     return () => media.removeEventListener("change", onChange);
   }, [menuOpen, closeMenu]);
-
-  const mailto = useMemo(() => {
-    const subject = encodeURIComponent(`Quote request — ${BRAND.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nAddress/City: ${form.address}\nService Needed: ${form.service}\n\nDetails:\n${form.message}`
-    );
-    return `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-  }, [form]);
-
-  async function submitQuote(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("sending");
-    setErrorMsg("");
-
-    const payload = {
-      name: form.name.trim(),
-      phone: form.phone.trim(),
-      email: form.email.trim(),
-      address: form.address.trim(),
-      service: form.service.trim(),
-      message: form.message.trim(),
-    };
-
-    if (!payload.name || !payload.phone || !payload.address || !payload.service || !payload.message) {
-      setStatus("error");
-      setErrorMsg("Please fill out all required fields.");
-      return;
-    }
-
-    try {
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const raw = await res.text();
-      const json = parseQuoteResponse(raw);
-
-      if (!res.ok) {
-        const serverMsg =
-          json?.error ||
-          (raw?.slice?.(0, 120) ? `Server returned: ${raw.slice(0, 120)}...` : "") ||
-          `Request failed (${res.status})`;
-        setStatus("error");
-        setErrorMsg(serverMsg);
-        return;
-      }
-
-      if (!json?.ok) {
-        setStatus("error");
-        setErrorMsg(json?.error ?? "Something went wrong.");
-        return;
-      }
-
-      setStatus("sent");
-      setForm({
-        name: "",
-        phone: "",
-        email: "",
-        address: "",
-        service: "Maintenance",
-        message: "",
-      });
-    } catch (error: unknown) {
-      setStatus("error");
-      setErrorMsg(error instanceof Error ? error.message : "Network error. Please try again.");
-    }
-  }
-
-  const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-200";
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -739,132 +627,22 @@ export default function CansecoYardCareSite() {
             <SectionTitle
               kicker="Contact"
               title="Request a quote"
-              desc="Send the details and we’ll follow up by phone or email. You can also open a pre-filled email."
+              desc="Tell us about the work and we’ll follow up. Quote buttons on this page open the form below."
             />
 
-            {/* Jobber Work Request embed mounts in #jobber-work-request when the owner sends it. */}
-            <div id="jobber-work-request">
-              {JOBBER.workRequestUrl ? (
-                <div className="mb-8 flex justify-center">
-                  <Button
-                    as="a"
-                    href={JOBBER.workRequestUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Request work online <ArrowRight className="h-4 w-4" />
-                  </Button>
+            <div className="grid items-start gap-8 lg:grid-cols-2">
+              <Card className="p-4 sm:p-6">
+                <div id="jobber-work-request">
+                  <JobberWorkRequest />
                 </div>
-              ) : null}
-            </div>
-
-            <div className="grid gap-8 lg:grid-cols-2">
-              <Card className="p-6">
-                <form className="grid gap-4" onSubmit={submitQuote}>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="grid gap-2 text-sm">
-                      <span className="font-semibold">Name</span>
-                      <input
-                        className={inputClass}
-                        value={form.name}
-                        onChange={(e) => setForm((current) => ({ ...current, name: e.target.value }))}
-                        placeholder="Your name"
-                        autoComplete="name"
-                        required
-                      />
-                    </label>
-                    <label className="grid gap-2 text-sm">
-                      <span className="font-semibold">Phone</span>
-                      <input
-                        className={inputClass}
-                        value={form.phone}
-                        onChange={(e) => setForm((current) => ({ ...current, phone: e.target.value }))}
-                        placeholder="(503) ..."
-                        autoComplete="tel"
-                        inputMode="tel"
-                        type="tel"
-                        required
-                      />
-                    </label>
-                    <label className="grid gap-2 text-sm sm:col-span-2">
-                      <span className="font-semibold">Email</span>
-                      <input
-                        className={inputClass}
-                        value={form.email}
-                        onChange={(e) => setForm((current) => ({ ...current, email: e.target.value }))}
-                        placeholder="you@example.com"
-                        autoComplete="email"
-                        type="email"
-                      />
-                    </label>
-                    <label className="grid gap-2 text-sm sm:col-span-2">
-                      <span className="font-semibold">Address / City</span>
-                      <input
-                        className={inputClass}
-                        value={form.address}
-                        onChange={(e) => setForm((current) => ({ ...current, address: e.target.value }))}
-                        placeholder="Example: Sherwood, OR"
-                        autoComplete="street-address"
-                        required
-                      />
-                    </label>
-                    <label className="grid gap-2 text-sm sm:col-span-2">
-                      <span className="font-semibold">Service needed</span>
-                      <select
-                        className={inputClass}
-                        value={form.service}
-                        onChange={(e) => setForm((current) => ({ ...current, service: e.target.value }))}
-                        required
-                      >
-                        <option>Maintenance</option>
-                        <option>Yard Cleanup</option>
-                        <option>Garden Maintenance</option>
-                        <option>Fence / Gate</option>
-                        <option>Decks</option>
-                        <option>Pavers / Walkway</option>
-                        <option>Retaining Wall</option>
-                        <option>Other</option>
-                      </select>
-                    </label>
-                    <label className="grid gap-2 text-sm sm:col-span-2">
-                      <span className="font-semibold">Details</span>
-                      <textarea
-                        className={cn(inputClass, "min-h-[120px]")}
-                        value={form.message}
-                        onChange={(e) => setForm((current) => ({ ...current, message: e.target.value }))}
-                        placeholder="Tell us what you want done (size, timeline, photos, access notes, etc.)"
-                        required
-                      />
-                    </label>
-                  </div>
-
-                  <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-                    <Button type="submit" disabled={status === "sending"}>
-                      {status === "sending" ? "Sending..." : "Request a Quote"}
-                      {status === "sending" ? null : <ArrowRight className="h-4 w-4" />}
-                    </Button>
-                    <Button as="a" href={BRAND.phoneHref} variant="outline">
-                      <Phone className="h-4 w-4" /> Call / Text
-                    </Button>
-                  </div>
-
-                  <p className="text-sm text-slate-600">
-                    <a className="font-semibold text-emerald-700 underline" href={mailto}>
-                      Email this request instead
-                    </a>
-                  </p>
-
-                  {status === "sent" ? (
-                    <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-                      Request sent. We’ll follow up by phone or email.
-                    </p>
-                  ) : null}
-                  {status === "error" ? (
-                    <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-                      {errorMsg}
-                    </p>
-                  ) : null}
-                </form>
+                <a
+                  className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 underline"
+                  href={JOBBER.workRequestUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Having trouble with the form? Open our request form directly
+                </a>
               </Card>
 
               <div className="grid gap-6">
