@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BalancedGrid, PAIR_WIDTHS, TRIO_WIDTHS } from "@/components/balanced-grid";
 import { QuotePanel } from "@/components/quote-panel";
 import { Subpage } from "@/components/subpage";
 import { getAreaPage, nearbyAreas } from "@/lib/area-pages";
@@ -74,19 +75,26 @@ export default async function AreaDetailPage({ params }: Props) {
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               Open a page for what that visit includes, then request a quote for the {page.city} property.
             </p>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {SERVICE_PAGES.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    href={service.href}
-                    className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-                  >
-                    <span className="font-extrabold text-slate-900">{service.navLabel}</span>
-                    <span className="mt-1 block leading-relaxed text-slate-600">{service.summary}</span>
-                  </Link>
-                </li>
+            <div className="mt-4 flex flex-col gap-4">
+              {[SERVICE_PAGES.slice(0, 4), SERVICE_PAGES.slice(4)].map((group, index) => (
+                <BalancedGrid
+                  key={index === 0 ? "lead" : "tail"}
+                  className="gap-4"
+                  itemClassName={index === 0 ? PAIR_WIDTHS : TRIO_WIDTHS}
+                >
+                  {group.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={service.href}
+                      className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    >
+                      <span className="font-extrabold text-slate-900">{service.navLabel}</span>
+                      <span className="mt-1 block leading-relaxed text-slate-600">{service.summary}</span>
+                    </Link>
+                  ))}
+                </BalancedGrid>
               ))}
-            </ul>
+            </div>
           </section>
 
           <section>

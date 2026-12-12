@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Hammer, Leaf, Mail, MapPin, Phone, Shovel } from "lucide-react";
+import { BalancedGrid, PILL_WIDTHS, PROJECT_LEAD_WIDTHS, PROJECT_TAIL_WIDTHS } from "@/components/balanced-grid";
+import { CcbLink } from "@/components/ccb-link";
+import { HeroContactCard, HoursSchedule } from "@/components/hours-schedule";
 import JobberWorkRequest from "@/components/jobber-work-request";
 import { SocialLinks } from "@/components/social-links";
-import { CcbLink } from "@/components/ccb-link";
 import { Badge, Button, Card, SectionTitle } from "@/components/ui";
 import { trackEvent } from "@/lib/analytics";
 import { cityPageHref } from "@/lib/routes";
@@ -42,7 +44,7 @@ const PROJECTS = [
 ];
 
 const PILL =
-  "flex min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300";
+  "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300";
 
 export default function CansecoYardCareSite() {
   return (
@@ -50,13 +52,10 @@ export default function CansecoYardCareSite() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <div className="mb-4 flex flex-wrap gap-2">
-              <Badge className="whitespace-normal">
-                {LICENSE_TRUST.en}
-                {" · "}
-                <CcbLink />
-              </Badge>
-              <Badge>Free estimates</Badge>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <Badge className="whitespace-nowrap">{LICENSE_TRUST.en}</Badge>
+              <CcbLink variant="chip" />
+              <Badge className="whitespace-nowrap">Free estimates</Badge>
               <Badge>{BRAND.serviceArea}</Badge>
             </div>
 
@@ -97,32 +96,23 @@ export default function CansecoYardCareSite() {
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="text-sm">
-                  <div className="font-semibold">Fast contact</div>
-                  <div className="mt-1 text-slate-600">
-                    Call / Text{" "}
-                    <a
-                      className="font-medium text-slate-900 underline"
-                      href={BRAND.phoneHref}
-                      onClick={() => trackEvent("phone_click", "hero-fast-contact")}
-                    >
-                      {BRAND.phoneDisplay}
-                    </a>{" "}
-                    or email{" "}
-                    <a className="font-medium text-slate-900 underline" href={`mailto:${BRAND.email}`}>
-                      {BRAND.email}
-                    </a>
-                  </div>
-                </div>
-                <div className="text-sm sm:text-right">
-                  <div className="font-semibold">Hours</div>
-                  <div className="mt-1 text-slate-600">{HOURS.summary}</div>
-                  <div className="text-slate-500">{HOURS.sunday}</div>
-                </div>
-              </div>
-            </div>
+            <HeroContactCard
+              title="Fast contact"
+              hours={<HoursSchedule copy={HOURS.display.en} />}
+            >
+              Call / Text{" "}
+              <a
+                className="whitespace-nowrap font-medium text-slate-900 underline"
+                href={BRAND.phoneHref}
+                onClick={() => trackEvent("phone_click", "hero-fast-contact")}
+              >
+                {BRAND.phoneDisplay}
+              </a>{" "}
+              or email{" "}
+              <a className="whitespace-nowrap font-medium text-slate-900 underline" href={`mailto:${BRAND.email}`}>
+                {BRAND.email}
+              </a>
+            </HeroContactCard>
           </div>
 
           <motion.div
@@ -216,7 +206,7 @@ export default function CansecoYardCareSite() {
                   </ul>
                   <Link
                     href={SERVICE_HREFS[service.title]}
-                    className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-800 underline"
+                    className="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-emerald-800 underline"
                   >
                     {service.title === "Yard Construction" ? "See construction services" : "Service details"}
                   </Link>
@@ -266,19 +256,27 @@ export default function CansecoYardCareSite() {
             desc="Fences, decks, pavers, retaining walls, and maintenance for homes in Woodburn, Portland, and surrounding Oregon cities."
           />
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((project) => (
-              <Card key={project.title} className="p-5">
-                <Link href={project.href} className="flex items-start gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50">
-                    <Hammer className="h-5 w-5 text-emerald-700" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-extrabold">{project.title}</div>
-                    <div className="mt-1 text-sm text-slate-600">{project.note}</div>
-                  </div>
-                </Link>
-              </Card>
+          <div className="flex flex-col gap-6">
+            {[PROJECTS.slice(0, 4), PROJECTS.slice(4)].map((group, index) => (
+              <BalancedGrid
+                key={index === 0 ? "lead" : "tail"}
+                className="gap-6"
+                itemClassName={index === 0 ? PROJECT_LEAD_WIDTHS : PROJECT_TAIL_WIDTHS}
+              >
+                {group.map((project) => (
+                  <Card key={project.title} className="p-5">
+                    <Link href={project.href} className="flex h-full items-start gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50">
+                        <Hammer className="h-5 w-5 text-emerald-700" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-extrabold">{project.title}</div>
+                        <div className="mt-1 text-sm text-slate-600">{project.note}</div>
+                      </div>
+                    </Link>
+                  </Card>
+                ))}
+              </BalancedGrid>
             ))}
           </div>
         </div>
@@ -291,15 +289,13 @@ export default function CansecoYardCareSite() {
             title="Areas we serve"
             desc="Canseco Yard Care LLC is based in Woodburn, Oregon and serves Portland and these surrounding cities. Open a city for services and hours, or see the full area list."
           />
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <BalancedGrid className="gap-3" itemClassName={PILL_WIDTHS}>
             {ALL_SERVICE_CITIES.map((city) => (
-              <li key={city}>
-                <Link href={cityPageHref(city)} className={PILL}>
-                  {city}, OR
-                </Link>
-              </li>
+              <Link key={city} href={cityPageHref(city)} className={PILL}>
+                {city}, OR
+              </Link>
             ))}
-          </ul>
+          </BalancedGrid>
           <p className="mt-6 text-center text-sm">
             <Link className="font-semibold text-emerald-800 underline" href="/areas">
               All service areas
@@ -410,13 +406,10 @@ export default function CansecoYardCareSite() {
               </Card>
 
               <Card className="p-6">
-                <div className="text-lg font-extrabold">Hours</div>
-                <div className="mt-3 text-sm text-slate-600">
-                  <div>
-                    {HOURS.daysLabel}: {HOURS.timeLabel}
-                  </div>
-                  <div>{HOURS.sunday}</div>
-                </div>
+                <HoursSchedule
+                  copy={HOURS.display.en}
+                  titleClassName="text-lg font-extrabold tracking-tight text-slate-900"
+                />
               </Card>
 
               <Card className="p-6">

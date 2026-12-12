@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import { BalancedGrid, RELATED_PAIR_WIDTHS, RELATED_TRIO_WIDTHS } from "@/components/balanced-grid";
 import { QuotePanel } from "@/components/quote-panel";
 import { Subpage } from "@/components/subpage";
 import { AREA_PAGES } from "@/lib/area-pages";
@@ -84,19 +85,21 @@ export default async function ServiceDetailPage({ params }: Props) {
 
           <section className="mt-10">
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Related services</h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <BalancedGrid
+              className="mt-4 gap-3"
+              itemClassName={related.length === 3 ? RELATED_TRIO_WIDTHS : RELATED_PAIR_WIDTHS}
+            >
               {related.map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    href={item.href}
-                    className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-                  >
-                    <span className="font-extrabold text-slate-900">{item.navLabel}</span>
-                    <span className="mt-1 block leading-relaxed text-slate-600">{item.summary}</span>
-                  </Link>
-                </li>
+                <Link
+                  key={item.slug}
+                  href={item.href}
+                  className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                >
+                  <span className="font-extrabold text-slate-900">{item.navLabel}</span>
+                  <span className="mt-1 block leading-relaxed text-slate-600">{item.summary}</span>
+                </Link>
               ))}
-            </ul>
+            </BalancedGrid>
             <p className="mt-4 text-sm">
               <Link className="font-semibold text-emerald-800 underline" href="/services">
                 All services

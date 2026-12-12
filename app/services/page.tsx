@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LicenseTrust } from "@/components/ccb-link";
+import { CcbLink } from "@/components/ccb-link";
 import { QuotePanel } from "@/components/quote-panel";
 import { Subpage } from "@/components/subpage";
 import { Badge } from "@/components/ui";
@@ -47,10 +47,9 @@ export default function ServicesPage() {
         ),
       ]}
     >
-      <div className="mt-8">
-        <Badge className="whitespace-normal">
-          <LicenseTrust prefix={LICENSE_TRUST.en} />
-        </Badge>
+      <div className="mt-8 flex flex-wrap items-center gap-2">
+        <Badge className="whitespace-nowrap">{LICENSE_TRUST.en}</Badge>
+        <CcbLink variant="chip" />
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">

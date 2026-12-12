@@ -17,7 +17,9 @@ import {
   Shovel,
   type LucideIcon,
 } from "lucide-react";
-import { LicenseTrust } from "@/components/ccb-link";
+import { BalancedGrid, PILL_WIDTHS, SERVICE_LEAD_WIDTHS, SERVICE_TAIL_WIDTHS } from "@/components/balanced-grid";
+import { CcbLink } from "@/components/ccb-link";
+import { HeroContactCard, HoursSchedule } from "@/components/hours-schedule";
 import JobberWorkRequest from "@/components/jobber-work-request";
 import { Badge, Button, Card, SectionTitle } from "@/components/ui";
 import { trackEvent } from "@/lib/analytics";
@@ -25,7 +27,7 @@ import { cityPageHref, serviceHref, type ServiceSlug } from "@/lib/routes";
 import { ALL_SERVICE_CITIES, BRAND, HOURS, JOBBER, LICENSE_TRUST } from "@/lib/site";
 
 const PILL =
-  "flex min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300";
+  "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300";
 
 const SERVICES: {
   title: string;
@@ -98,11 +100,10 @@ export function SpanishLanding() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <div className="mb-4 flex flex-wrap gap-2">
-              <Badge className="whitespace-normal">
-                <LicenseTrust prefix={LICENSE_TRUST.es} newTabLabel=" (se abre en una pestaña nueva)" />
-              </Badge>
-              <Badge>Estimaciones sin costo</Badge>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <Badge className="whitespace-nowrap">{LICENSE_TRUST.es}</Badge>
+              <CcbLink variant="chip" newTabLabel=" (se abre en una pestaña nueva)" />
+              <Badge className="whitespace-nowrap">Estimaciones sin costo</Badge>
               <Badge>Woodburn, Portland y ciudades cercanas</Badge>
             </div>
 
@@ -150,32 +151,20 @@ export function SpanishLanding() {
               </div>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="text-sm">
-                  <div className="font-semibold">Contacto rápido</div>
-                  <div className="mt-1 text-slate-600">
-                    Llame o envíe un texto al{" "}
-                    <a
-                      className="font-medium text-slate-900 underline"
-                      href={BRAND.phoneHref}
-                      onClick={() => trackEvent("phone_click", "es-hero-fast-contact")}
-                    >
-                      {BRAND.phoneDisplay}
-                    </a>{" "}
-                    o escriba a{" "}
-                    <a className="font-medium text-slate-900 underline" href={`mailto:${BRAND.email}`}>
-                      {BRAND.email}
-                    </a>
-                  </div>
-                </div>
-                <div className="text-sm sm:text-right">
-                  <div className="font-semibold">Horario</div>
-                  <div className="mt-1 text-slate-600">Lunes a sábado, {HOURS.timeLabel}</div>
-                  <div className="text-slate-500">Domingo: cerrado</div>
-                </div>
-              </div>
-            </div>
+            <HeroContactCard title="Contacto rápido" hours={<HoursSchedule copy={HOURS.display.es} />}>
+              Llame o envíe un texto al{" "}
+              <a
+                className="whitespace-nowrap font-medium text-slate-900 underline"
+                href={BRAND.phoneHref}
+                onClick={() => trackEvent("phone_click", "es-hero-fast-contact")}
+              >
+                {BRAND.phoneDisplay}
+              </a>{" "}
+              o escriba a{" "}
+              <a className="whitespace-nowrap font-medium text-slate-900 underline" href={`mailto:${BRAND.email}`}>
+                {BRAND.email}
+              </a>
+            </HeroContactCard>
           </div>
 
           <motion.div
@@ -260,30 +249,38 @@ export function SpanishLanding() {
             desc="Estos son los siete servicios que ofrecemos. Puede pedir uno o combinarlos. Cada trabajo se cotiza según la propiedad; en esta página no hay precios."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {SERVICES.map((service) => {
-              const Icon = service.icon;
-              return (
-                <Card key={service.slug} className="flex flex-col p-6">
-                  <div className="flex items-start gap-3">
-                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50">
-                      <Icon className="h-6 w-6 text-emerald-700" />
-                    </div>
-                    <div>
-                      <div className="text-lg font-extrabold leading-tight">{service.title}</div>
-                      <div className="mt-1 text-xs font-medium text-slate-500">{service.englishName}</div>
-                    </div>
-                  </div>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">{service.summary}</p>
-                  <Link
-                    href={serviceHref(service.slug)}
-                    className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-800 underline"
-                  >
-                    Detalles en inglés
-                  </Link>
-                </Card>
-              );
-            })}
+          <div className="flex flex-col gap-6">
+            {[SERVICES.slice(0, 4), SERVICES.slice(4)].map((group, index) => (
+              <BalancedGrid
+                key={index === 0 ? "lead" : "tail"}
+                className="gap-6"
+                itemClassName={index === 0 ? SERVICE_LEAD_WIDTHS : SERVICE_TAIL_WIDTHS}
+              >
+                {group.map((service) => {
+                  const Icon = service.icon;
+                  return (
+                    <Card key={service.slug} className="flex flex-col p-6">
+                      <div className="flex items-start gap-3">
+                        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50">
+                          <Icon className="h-6 w-6 text-emerald-700" />
+                        </div>
+                        <div>
+                          <div className="text-lg font-extrabold leading-tight">{service.title}</div>
+                          <div className="mt-1 text-xs font-medium text-slate-500">{service.englishName}</div>
+                        </div>
+                      </div>
+                      <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">{service.summary}</p>
+                      <Link
+                        href={serviceHref(service.slug)}
+                        className="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-emerald-800 underline"
+                      >
+                        Detalles en inglés
+                      </Link>
+                    </Card>
+                  );
+                })}
+              </BalancedGrid>
+            ))}
           </div>
 
           <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6">
@@ -319,15 +316,13 @@ export function SpanishLanding() {
             title="Ciudades donde trabajamos"
             desc="Canseco Yard Care LLC tiene su base en Woodburn, Oregón, y atiende Portland y estas ciudades cercanas."
           />
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <BalancedGrid className="gap-3" itemClassName={PILL_WIDTHS}>
             {ALL_SERVICE_CITIES.map((city) => (
-              <li key={city}>
-                <Link href={cityPageHref(city)} className={PILL}>
-                  {city}, OR
-                </Link>
-              </li>
+              <Link key={city} href={cityPageHref(city)} className={PILL}>
+                {city}, OR
+              </Link>
             ))}
-          </ul>
+          </BalancedGrid>
           <p className="mt-6 text-center text-sm text-slate-600">
             <Link className="font-semibold text-emerald-800 underline" href="/areas">
               Todas las zonas de servicio
@@ -417,11 +412,10 @@ export function SpanishLanding() {
               </Card>
 
               <Card className="p-6">
-                <div className="text-lg font-extrabold">Horario</div>
-                <div className="mt-3 text-sm text-slate-600">
-                  <div>Lunes a sábado, {HOURS.timeLabel}</div>
-                  <div>Domingo: cerrado</div>
-                </div>
+                <HoursSchedule
+                  copy={HOURS.display.es}
+                  titleClassName="text-lg font-extrabold tracking-tight text-slate-900"
+                />
               </Card>
 
               <Card className="p-6">
