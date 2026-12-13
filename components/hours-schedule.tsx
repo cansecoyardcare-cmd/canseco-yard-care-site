@@ -11,7 +11,7 @@ type HoursCopy = {
 export function HoursSchedule({
   copy,
   className = "",
-  titleClassName = "text-xs font-semibold uppercase tracking-[0.14em] text-slate-500",
+  titleClassName = "text-xs font-semibold uppercase tracking-[0.14em] text-forest-800",
 }: {
   copy: HoursCopy;
   className?: string;
@@ -40,7 +40,7 @@ export function HeroContactCard({
   hours: ReactNode;
 }) {
   return (
-    <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="mt-8 overflow-hidden rounded-2xl border border-gold-500 bg-white text-ink shadow-lg">
       <div className="flex flex-col sm:flex-row sm:items-stretch">
         <div className="min-w-0 flex-1 p-4 text-sm sm:p-5">
           <div className="font-semibold text-slate-900">{title}</div>

@@ -8,6 +8,7 @@ import { AREA_PAGES } from "@/lib/area-pages";
 import { SERVICE_ROUTES } from "@/lib/routes";
 import { breadcrumbJsonLd, getSiteUrl, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { getServicePage, relatedServices } from "@/lib/service-pages";
+import { SERVICE_STOCK } from "@/lib/stock-images";
 
 export const dynamicParams = false;
 
@@ -47,6 +48,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       kicker="Services"
       title={page.h1}
       intro={page.intro}
+      image={SERVICE_STOCK[page.slug]}
       jsonLd={[
         breadcrumbJsonLd(siteUrl, crumbs),
         serviceJsonLd(siteUrl, {
@@ -76,7 +78,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <ul className="mt-4 space-y-2 text-sm text-slate-700">
               {page.includes.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -93,7 +95,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <Link
                   key={item.slug}
                   href={item.href}
-                  className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                  className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                 >
                   <span className="font-extrabold text-slate-900">{item.navLabel}</span>
                   <span className="mt-1 block leading-relaxed text-slate-600">{item.summary}</span>
@@ -101,7 +103,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               ))}
             </BalancedGrid>
             <p className="mt-4 text-sm">
-              <Link className="font-semibold text-emerald-800 underline" href="/services">
+              <Link className="font-semibold text-forest-800 underline" href="/services">
                 All services
               </Link>
             </p>
@@ -111,7 +113,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Where we work</h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               This service is available in the cities on our{" "}
-              <Link className="font-semibold text-emerald-800 underline" href="/areas">
+              <Link className="font-semibold text-forest-800 underline" href="/areas">
                 service area
               </Link>{" "}
               page. We are based in Woodburn.
@@ -121,7 +123,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <li key={area.slug}>
                   <Link
                     href={area.href}
-                    className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                   >
                     {area.city}
                   </Link>

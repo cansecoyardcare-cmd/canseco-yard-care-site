@@ -21,13 +21,15 @@ import { BalancedGrid, PILL_WIDTHS, SERVICE_LEAD_WIDTHS, SERVICE_TAIL_WIDTHS } f
 import { CcbLink } from "@/components/ccb-link";
 import { HeroContactCard, HoursSchedule } from "@/components/hours-schedule";
 import JobberWorkRequest from "@/components/jobber-work-request";
+import { PhotoBand } from "@/components/photo-band";
 import { Badge, Button, Card, SectionTitle } from "@/components/ui";
+import { STOCK } from "@/lib/stock-images";
 import { trackEvent } from "@/lib/analytics";
 import { cityPageHref, serviceHref, type ServiceSlug } from "@/lib/routes";
 import { ALL_SERVICE_CITIES, BRAND, HOURS, JOBBER, LICENSE_TRUST } from "@/lib/site";
 
 const PILL =
-  "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300";
+  "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700";
 
 const SERVICES: {
   title: string;
@@ -97,7 +99,8 @@ const SERVICES: {
 export function SpanishLanding() {
   return (
     <main lang="es" id="top">
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <PhotoBand image={STOCK.heroYard} priority>
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -111,19 +114,19 @@ export function SpanishLanding() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
+              className="text-4xl font-extrabold tracking-tight text-cream sm:text-5xl"
             >
               Cuidado de jardines para su casa o propiedad en Woodburn y el área de Portland.
             </motion.h1>
 
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-cream sm:text-lg">
               Somos Canseco Yard Care LLC. Ofrecemos cuidado de jardines, paisajismo de mantenimiento, cercas,
               terrazas y decks, adoquines y muros de contención. Trabajamos con propietarios y administradores de
               propiedades. La estimación es sin costo.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button as="a" href="#contacto" onClick={() => trackEvent("work_request_click", "es-hero")}>
+              <Button as="a" href="#contacto" variant="gold" onClick={() => trackEvent("work_request_click", "es-hero")}>
                 Solicitar un estimado <ArrowRight className="h-4 w-4" />
               </Button>
               <Button
@@ -136,18 +139,18 @@ export function SpanishLanding() {
               </Button>
             </div>
 
-            <div className="mt-7 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
+            <div className="mt-7 grid gap-3 text-sm text-cream sm:grid-cols-2">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /> Precio claro en el estimado
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-500" /> Precio claro en el estimado
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /> Horarios confiables
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-500" /> Horarios confiables
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /> Acabado limpio y retiro de desechos
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-500" /> Acabado limpio y retiro de desechos
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" /> Mantenimiento y construcción
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-500" /> Mantenimiento y construcción
               </div>
             </div>
 
@@ -199,7 +202,7 @@ export function SpanishLanding() {
                   ].map((item) => (
                     <div key={item.title} className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
-                        <item.icon className="h-5 w-5 text-emerald-700" />
+                        <item.icon className="h-5 w-5 text-forest-800" />
                       </div>
                       <div>
                         <div className="text-sm font-bold">{item.title}</div>
@@ -224,7 +227,7 @@ export function SpanishLanding() {
                 <div className="text-sm font-semibold text-slate-700">Mantenimiento habitual</div>
                 <div className="mt-2 text-sm text-slate-600">Rutas semanales o quincenales</div>
                 <div className="mt-4 flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-forest-700" />
                   Cuidado del césped y detalle
                 </div>
               </Card>
@@ -232,14 +235,15 @@ export function SpanishLanding() {
                 <div className="text-sm font-semibold text-slate-700">Proyectos</div>
                 <div className="mt-2 text-sm text-slate-600">Alcance y tiempos por escrito</div>
                 <div className="mt-4 flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-forest-700" />
                   El estimado dice qué incluye
                 </div>
               </Card>
             </div>
           </motion.div>
         </div>
-      </section>
+        </div>
+      </PhotoBand>
 
       <section id="servicios" className="scroll-mt-24 border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
@@ -261,8 +265,8 @@ export function SpanishLanding() {
                   return (
                     <Card key={service.slug} className="flex flex-col p-6">
                       <div className="flex items-start gap-3">
-                        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50">
-                          <Icon className="h-6 w-6 text-emerald-700" />
+                        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gold-100">
+                          <Icon className="h-6 w-6 text-forest-800" />
                         </div>
                         <div>
                           <div className="text-lg font-extrabold leading-tight">{service.title}</div>
@@ -272,7 +276,7 @@ export function SpanishLanding() {
                       <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">{service.summary}</p>
                       <Link
                         href={serviceHref(service.slug)}
-                        className="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-emerald-800 underline"
+                        className="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-forest-800 underline"
                       >
                         Detalles en inglés
                       </Link>
@@ -309,7 +313,7 @@ export function SpanishLanding() {
         </div>
       </section>
 
-      <section id="zonas" className="scroll-mt-24 border-t border-slate-200 bg-slate-50">
+      <section id="zonas" className="scroll-mt-24 border-t border-slate-200 bg-mist">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <SectionTitle
             kicker="Zona de servicio"
@@ -324,7 +328,7 @@ export function SpanishLanding() {
             ))}
           </BalancedGrid>
           <p className="mt-6 text-center text-sm text-slate-600">
-            <Link className="font-semibold text-emerald-800 underline" href="/areas">
+            <Link className="font-semibold text-forest-800 underline" href="/areas">
               Todas las zonas de servicio
             </Link>{" "}
             están en inglés.
@@ -332,7 +336,7 @@ export function SpanishLanding() {
         </div>
       </section>
 
-      <section id="contacto" className="scroll-mt-24 border-t border-slate-200 bg-white">
+      <section id="contacto" className="scroll-mt-24 border-t border-slate-200 bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <SectionTitle
             kicker="Contacto"
@@ -347,7 +351,7 @@ export function SpanishLanding() {
                 <JobberWorkRequest />
               </div>
               <a
-                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 underline"
+                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-forest-800 underline"
                 href={JOBBER.workRequestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -363,7 +367,7 @@ export function SpanishLanding() {
                 <div className="text-lg font-extrabold">Datos de contacto</div>
                 <div className="mt-4 grid gap-3 text-sm text-slate-700">
                   <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <Phone className="h-4 w-4 shrink-0 text-forest-800" />
                     <a
                       className="underline"
                       href={BRAND.phoneHref}
@@ -373,17 +377,17 @@ export function SpanishLanding() {
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <Mail className="h-4 w-4 shrink-0 text-forest-800" />
                     <a className="underline" href={`mailto:${BRAND.email}`}>
                       {BRAND.email}
                     </a>
                   </div>
                   <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest-800" />
                     <span>Con base en Woodburn, Oregón. Atendemos Portland y las ciudades cercanas.</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ArrowRight className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-forest-800" />
                     <a
                       className="underline"
                       href={JOBBER.workRequestUrl}
@@ -396,7 +400,7 @@ export function SpanishLanding() {
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ArrowRight className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-forest-800" />
                     <a
                       className="underline"
                       href={JOBBER.clientHubUrl}
@@ -422,15 +426,15 @@ export function SpanishLanding() {
                 <div className="text-lg font-extrabold">Qué sigue</div>
                 <ol className="mt-3 space-y-2 text-sm text-slate-700">
                   <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                     Comparta la dirección de la propiedad y qué desea que hagamos
                   </li>
                   <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                     Si hace falta, agendamos una visita para ver el lugar
                   </li>
                   <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                     Usted recibe un estimado por escrito y un plazo
                   </li>
                 </ol>

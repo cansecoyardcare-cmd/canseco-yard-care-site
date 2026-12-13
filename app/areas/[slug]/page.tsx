@@ -7,6 +7,7 @@ import { getAreaPage, nearbyAreas } from "@/lib/area-pages";
 import { AREA_ROUTES } from "@/lib/routes";
 import { breadcrumbJsonLd, getSiteUrl, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { SERVICE_PAGES } from "@/lib/service-pages";
+import { STOCK } from "@/lib/stock-images";
 import { HOURS } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -47,6 +48,7 @@ export default async function AreaDetailPage({ params }: Props) {
       kicker={page.city}
       title={page.h1}
       intro={page.intro}
+      image={STOCK.frontLawn}
       jsonLd={[
         breadcrumbJsonLd(siteUrl, crumbs),
         serviceJsonLd(siteUrl, {
@@ -86,7 +88,7 @@ export default async function AreaDetailPage({ params }: Props) {
                     <Link
                       key={service.slug}
                       href={service.href}
-                      className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                      className="block rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                     >
                       <span className="font-extrabold text-slate-900">{service.navLabel}</span>
                       <span className="mt-1 block leading-relaxed text-slate-600">{service.summary}</span>
@@ -111,7 +113,7 @@ export default async function AreaDetailPage({ params }: Props) {
                 <li key={area.slug}>
                   <Link
                     href={area.href}
-                    className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    className="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                   >
                     {area.city}
                   </Link>
@@ -119,7 +121,7 @@ export default async function AreaDetailPage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-4 text-sm">
-              <Link className="font-semibold text-emerald-800 underline" href="/areas">
+              <Link className="font-semibold text-forest-800 underline" href="/areas">
                 All service areas
               </Link>
             </p>

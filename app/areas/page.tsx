@@ -4,6 +4,7 @@ import { QuotePanel } from "@/components/quote-panel";
 import { Subpage } from "@/components/subpage";
 import { AREA_PAGES, HUB_ONLY_AREAS } from "@/lib/area-pages";
 import { breadcrumbJsonLd, getSiteUrl, itemListJsonLd, pageMetadata } from "@/lib/seo";
+import { STOCK } from "@/lib/stock-images";
 import { HOURS } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -25,6 +26,7 @@ export default function AreasPage() {
       breadcrumbs={crumbs}
       kicker="Service area"
       title="Areas we serve"
+      image={STOCK.frontLawn}
       intro="These are the cities where Canseco Yard Care LLC takes on yard maintenance and construction. The seven below have their own pages. Four more are on the list without a separate page, so this hub stays useful instead of repeating the same paragraph under every town name."
       jsonLd={[
         breadcrumbJsonLd(siteUrl, crumbs),
@@ -53,7 +55,7 @@ export default function AreasPage() {
                     <Link
                       key={page.slug}
                       href={page.href}
-                      className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                      className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                     >
                       <span className="text-lg font-extrabold text-slate-900">{page.city}, OR</span>
                       <span className="mt-2 block text-sm leading-relaxed text-slate-600">{page.summary}</span>
@@ -81,7 +83,7 @@ export default function AreasPage() {
 
           <p className="text-sm leading-relaxed text-slate-600">
             Service details live on the{" "}
-            <Link className="font-semibold text-emerald-800 underline" href="/services">
+            <Link className="font-semibold text-forest-800 underline" href="/services">
               services
             </Link>{" "}
             page: maintenance, cleanups, garden care, decks, fences, pavers, and retaining walls.

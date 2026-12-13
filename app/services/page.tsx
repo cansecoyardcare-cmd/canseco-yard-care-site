@@ -3,6 +3,7 @@ import { CcbLink } from "@/components/ccb-link";
 import { QuotePanel } from "@/components/quote-panel";
 import { Subpage } from "@/components/subpage";
 import { Badge } from "@/components/ui";
+import { STOCK } from "@/lib/stock-images";
 import { SERVICE_PAGES } from "@/lib/service-pages";
 import { breadcrumbJsonLd, getSiteUrl, itemListJsonLd, pageMetadata } from "@/lib/seo";
 import { LICENSE_TRUST } from "@/lib/site";
@@ -37,6 +38,7 @@ export default function ServicesPage() {
       breadcrumbs={crumbs}
       kicker="What we do"
       title="Maintenance and construction"
+      image={STOCK.frontLawn}
       intro="These are the services already listed on our homepage, each with its own page so you can see what the visit includes before you request an estimate. We are based in Woodburn, Oregon. Prices are not published here. Every job is quoted from the property."
       jsonLd={[
         breadcrumbJsonLd(siteUrl, crumbs),
@@ -64,7 +66,7 @@ export default function ServicesPage() {
                 <li key={page.slug}>
                   <Link
                     href={page.href}
-                    className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                   >
                     <span className="text-lg font-extrabold text-slate-900">{page.navLabel}</span>
                     <span className="mt-2 block text-sm leading-relaxed text-slate-600">{page.summary}</span>
@@ -84,7 +86,7 @@ export default function ServicesPage() {
                 <li key={page.slug}>
                   <Link
                     href={page.href}
-                    className="block h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    className="block h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
                   >
                     <span className="text-lg font-extrabold text-slate-900">{page.navLabel}</span>
                     <span className="mt-2 block text-sm leading-relaxed text-slate-600">{page.summary}</span>
@@ -96,7 +98,7 @@ export default function ServicesPage() {
 
           <p className="text-sm leading-relaxed text-slate-600">
             Not sure which visit you need? Describe the yard on the quote form and we will say whether it is maintenance, a cleanup, or construction. Cities we cover are on the{" "}
-            <Link className="font-semibold text-emerald-800 underline" href="/areas">
+            <Link className="font-semibold text-forest-800 underline" href="/areas">
               service areas
             </Link>{" "}
             page.

@@ -8,7 +8,9 @@ import { CcbLink } from "@/components/ccb-link";
 import { HeroContactCard, HoursSchedule } from "@/components/hours-schedule";
 import JobberWorkRequest from "@/components/jobber-work-request";
 import { SocialLinks } from "@/components/social-links";
+import { PhotoBand } from "@/components/photo-band";
 import { Badge, Button, Card, SectionTitle } from "@/components/ui";
+import { STOCK } from "@/lib/stock-images";
 import { trackEvent } from "@/lib/analytics";
 import { cityPageHref } from "@/lib/routes";
 import {
@@ -44,12 +46,13 @@ const PROJECTS = [
 ];
 
 const PILL =
-  "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300";
+  "flex h-full min-h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-800 hover:border-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700";
 
 export default function CansecoYardCareSite() {
   return (
     <main id="top">
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <PhotoBand image={STOCK.heroYard} priority>
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -63,17 +66,17 @@ export default function CansecoYardCareSite() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
+              className="text-4xl font-extrabold tracking-tight text-cream sm:text-5xl"
             >
               Yard maintenance and construction for Woodburn, Portland, and nearby Oregon cities.
             </motion.h1>
 
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-cream sm:text-lg">
               Maintenance routes, cleanups, fences, decks, pavers, and more. Free estimates.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button as="a" href="#contact" onClick={() => trackEvent("work_request_click", "hero")}>
+              <Button as="a" href="#contact" variant="gold" onClick={() => trackEvent("work_request_click", "hero")}>
                 Request a Quote <ArrowRight className="h-4 w-4" />
               </Button>
               <Button as="a" href={BRAND.phoneHref} variant="outline" onClick={() => trackEvent("phone_click", "hero")}>
@@ -81,18 +84,18 @@ export default function CansecoYardCareSite() {
               </Button>
             </div>
 
-            <div className="mt-7 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
+            <div className="mt-7 grid gap-3 text-sm text-cream sm:grid-cols-2">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Transparent pricing
+                <CheckCircle2 className="h-4 w-4 text-gold-500" /> Transparent pricing
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Reliable scheduling
+                <CheckCircle2 className="h-4 w-4 text-gold-500" /> Reliable scheduling
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Clean finish & haul-away
+                <CheckCircle2 className="h-4 w-4 text-gold-500" /> Clean finish & haul-away
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Maintenance + construction
+                <CheckCircle2 className="h-4 w-4 text-gold-500" /> Maintenance + construction
               </div>
             </div>
 
@@ -135,7 +138,7 @@ export default function CansecoYardCareSite() {
                   ].map((item) => (
                     <div key={item.title} className="flex gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
-                        <item.icon className="h-5 w-5 text-emerald-700" />
+                        <item.icon className="h-5 w-5 text-forest-800" />
                       </div>
                       <div>
                         <div className="text-sm font-bold">{item.title}</div>
@@ -160,7 +163,7 @@ export default function CansecoYardCareSite() {
                 <div className="text-sm font-semibold text-slate-700">Typical maintenance</div>
                 <div className="mt-2 text-sm text-slate-600">Weekly or bi-weekly routes</div>
                 <div className="mt-4 flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-forest-700" />
                   Lawn care + detail work
                 </div>
               </Card>
@@ -168,14 +171,15 @@ export default function CansecoYardCareSite() {
                 <div className="text-sm font-semibold text-slate-700">Project work</div>
                 <div className="mt-2 text-sm text-slate-600">Built right the first time</div>
                 <div className="mt-4 flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-forest-700" />
                   Clear scope & timeline
                 </div>
               </Card>
             </div>
           </motion.div>
         </div>
-      </section>
+        </div>
+      </PhotoBand>
 
       <section id="services" className="scroll-mt-24 border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
@@ -191,22 +195,22 @@ export default function CansecoYardCareSite() {
               return (
                 <Card key={service.title} className="flex flex-col p-6">
                   <div className="flex items-center gap-3">
-                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-50">
-                      <Icon className="h-6 w-6 text-emerald-700" />
+                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gold-100">
+                      <Icon className="h-6 w-6 text-forest-800" />
                     </div>
                     <div className="text-lg font-extrabold">{service.title}</div>
                   </div>
                   <ul className="mt-4 space-y-2 text-sm text-slate-700">
                     {service.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-2">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
                   <Link
                     href={SERVICE_HREFS[service.title]}
-                    className="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-emerald-800 underline"
+                    className="mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-forest-800 underline"
                   >
                     {service.title === "Yard Construction" ? "See construction services" : "Service details"}
                   </Link>
@@ -216,7 +220,7 @@ export default function CansecoYardCareSite() {
           </div>
 
           <p className="mt-8 text-center text-sm text-slate-600">
-            <Link className="font-semibold text-emerald-800 underline" href="/services">
+            <Link className="font-semibold text-forest-800 underline" href="/services">
               Browse all service pages
             </Link>
             , including yard cleanup, decks, fences, pavers, and retaining walls.
@@ -248,7 +252,7 @@ export default function CansecoYardCareSite() {
         </div>
       </section>
 
-      <section id="projects" className="scroll-mt-24 border-t border-slate-200 bg-white">
+      <section id="projects" className="scroll-mt-24 border-t border-slate-200 bg-mist">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <SectionTitle
             kicker="Project types"
@@ -265,9 +269,9 @@ export default function CansecoYardCareSite() {
               >
                 {group.map((project) => (
                   <Card key={project.title} className="p-5">
-                    <Link href={project.href} className="flex h-full items-start gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
-                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50">
-                        <Hammer className="h-5 w-5 text-emerald-700" />
+                    <Link href={project.href} className="flex h-full items-start gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700">
+                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-100">
+                        <Hammer className="h-5 w-5 text-forest-800" />
                       </div>
                       <div>
                         <div className="text-sm font-extrabold">{project.title}</div>
@@ -282,7 +286,7 @@ export default function CansecoYardCareSite() {
         </div>
       </section>
 
-      <section id="areas" className="scroll-mt-24 border-t border-slate-200 bg-slate-50">
+      <section id="areas" className="scroll-mt-24 border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <SectionTitle
             kicker="Service area"
@@ -297,14 +301,14 @@ export default function CansecoYardCareSite() {
             ))}
           </BalancedGrid>
           <p className="mt-6 text-center text-sm">
-            <Link className="font-semibold text-emerald-800 underline" href="/areas">
+            <Link className="font-semibold text-forest-800 underline" href="/areas">
               All service areas
             </Link>
           </p>
         </div>
       </section>
 
-      <section id="faq" className="scroll-mt-24 border-t border-slate-200 bg-white">
+      <section id="faq" className="scroll-mt-24 border-t border-slate-200 bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <SectionTitle kicker="FAQ" title="Common questions" desc="Quick answers before you request an estimate." />
 
@@ -349,7 +353,7 @@ export default function CansecoYardCareSite() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-24 border-t border-slate-200 bg-slate-50">
+      <section id="contact" className="scroll-mt-24 border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <SectionTitle
             kicker="Contact"
@@ -363,7 +367,7 @@ export default function CansecoYardCareSite() {
                 <JobberWorkRequest />
               </div>
               <a
-                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 underline"
+                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-forest-800 underline"
                 href={JOBBER.workRequestUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -379,7 +383,7 @@ export default function CansecoYardCareSite() {
                 <div className="text-lg font-extrabold">Contact info</div>
                 <div className="mt-4 grid gap-3 text-sm text-slate-700">
                   <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-emerald-700" />
+                    <Phone className="h-4 w-4 text-forest-800" />
                     <a
                       className="underline"
                       href={BRAND.phoneHref}
@@ -389,13 +393,13 @@ export default function CansecoYardCareSite() {
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-emerald-700" />
+                    <Mail className="h-4 w-4 text-forest-800" />
                     <a className="underline" href={`mailto:${BRAND.email}`}>
                       {BRAND.email}
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-emerald-700" />
+                    <MapPin className="h-4 w-4 text-forest-800" />
                     <span>Based in {BRAND.primaryCity}. Serving Portland and surrounding Oregon cities.</span>
                   </div>
                 </div>
@@ -416,15 +420,15 @@ export default function CansecoYardCareSite() {
                 <div className="text-lg font-extrabold">Next steps</div>
                 <ol className="mt-3 space-y-2 text-sm text-slate-700">
                   <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                     Share your address and what you want done
                   </li>
                   <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                     We schedule a walkthrough (if needed)
                   </li>
                   <li className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
                     You receive a written estimate and timeline
                   </li>
                 </ol>
