@@ -36,6 +36,8 @@ export const LICENSE_TRUST = {
 export const HOURS = {
   daysLabel: "Monday–Saturday",
   timeLabel: "8:00 AM–6:00 PM",
+  /** Spaced clock times for the hero and contact schedule. Same hours as timeLabel. */
+  timeDisplay: "8:00 AM – 6:00 PM",
   summary: "Monday–Saturday, 8:00 AM–6:00 PM",
   sunday: "Sunday: Closed",
   opens: "08:00",
@@ -48,6 +50,10 @@ export const HOURS = {
     "Friday",
     "Saturday",
   ] as const,
+  display: {
+    en: { heading: "Hours", days: "Mon–Sat", closedDay: "Sun", closed: "Closed" },
+    es: { heading: "Horario", days: "Lun–Sáb", closedDay: "Dom", closed: "Cerrado" },
+  },
 } as const;
 
 /** Cities named for the service area, in the order used across the site. */

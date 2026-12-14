@@ -138,7 +138,7 @@ function MobileMenu({
           </p>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
             aria-label="Close menu"
             onClick={() => onClose(true)}
           >
@@ -150,13 +150,13 @@ function MobileMenu({
             links={links}
             pathname={pathname}
             onNavigate={() => onClose(false)}
-            className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 aria-[current=page]:bg-emerald-50 aria-[current=page]:text-emerald-900"
+            className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 aria-[current=page]:bg-gold-100 aria-[current=page]:text-forest-950"
           />
           <div className="mt-2 border-t border-slate-200 pt-2">
             <LanguageLink
               pathname={pathname}
               onNavigate={() => onClose(false)}
-              className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              className="flex min-h-12 items-center rounded-xl px-3 text-base font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
             />
           </div>
         </nav>
@@ -228,12 +228,12 @@ export function SiteHeader() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-gold-600/40 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="flex min-w-0 flex-1 items-center gap-3 lg:flex-none">
           <Logo priority className="shadow-sm" />
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-sm font-extrabold tracking-tight">{BRAND.name}</div>
+            <div className="truncate text-sm font-extrabold tracking-tight text-forest-950">{BRAND.name}</div>
             <div className="truncate text-xs text-slate-500">{BRAND.primaryCity}</div>
           </div>
         </Link>
@@ -242,22 +242,22 @@ export function SiteHeader() {
           <NavAnchors
             links={links}
             pathname={pathname}
-            className="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 aria-[current=page]:text-emerald-800"
+            className="whitespace-nowrap text-sm font-medium text-slate-700 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 aria-[current=page]:text-forest-800"
           />
           <LanguageLink
             pathname={pathname}
-            className="whitespace-nowrap text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            className="whitespace-nowrap text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
           />
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
           <LanguageLink
             pathname={pathname}
-            className="inline-flex h-11 items-center whitespace-nowrap rounded-xl px-1.5 text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"
+            className="inline-flex h-11 items-center whitespace-nowrap rounded-xl px-1.5 text-sm font-semibold text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 lg:hidden"
           />
           <a
             href={BRAND.phoneHref}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 lg:hidden"
             aria-label={`Call or text ${BRAND.phoneDisplay}`}
             onClick={() => trackEvent("phone_click", "header")}
           >
@@ -294,7 +294,7 @@ export function SiteHeader() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 lg:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"

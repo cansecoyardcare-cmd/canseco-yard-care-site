@@ -1,22 +1,58 @@
 @import "tailwindcss";
 
+/*
+  Colors sampled from public/logo.png (indexed palette):
+  - Near-black green letter field: #00241F
+  - Quadrant green: #007039
+  - Gold ring: #FBBA29
+  Cream (#FBF6EA) and mist (#E7F2EA) are light tints of those so sections alternate.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf6ea;
+  --foreground: #14241c;
+  --forest-deep: #00241f;
+  --forest: #007039;
+  --gold: #fbba29;
+  --cream: #fbf6ea;
+  --mist: #e7f2ea;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-forest-950: #00241f;
+  --color-forest-900: #013028;
+  --color-forest-800: #014830;
+  --color-forest-700: #007039;
+  --color-forest-100: #dceee3;
+  --color-forest-50: #eef6f0;
+
+  --color-gold-600: #e0a20f;
+  --color-gold-500: #fbba29;
+  --color-gold-100: #fdecc4;
+  --color-gold-50: #fbf3dc;
+
+  --color-cream: #fbf6ea;
+  --color-mist: #e7f2ea;
+  --color-ink: #14241c;
+
+  /* Warm replacements for the default cool gray scale. */
+  --color-slate-50: #fbf6ea;
+  --color-slate-100: #f3ecda;
+  --color-slate-200: #e6dcc8;
+  --color-slate-300: #d4c7ad;
+  --color-slate-400: #8a8174;
+  --color-slate-500: #5c564c;
+  --color-slate-600: #4e584f;
+  --color-slate-700: #3e4a44;
+  --color-slate-800: #243028;
+  --color-slate-900: #14241c;
+  --color-slate-950: #0c1814;
 }
 
 body {

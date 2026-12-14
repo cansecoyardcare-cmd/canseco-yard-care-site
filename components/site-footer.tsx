@@ -12,19 +12,19 @@ export function SiteFooter() {
   const links = useMemo(() => getNavLinks(), []);
 
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="bg-forest-950 text-cream">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-center gap-3">
             <Logo />
             <div>
               <div className="text-sm font-extrabold">{BRAND.name}</div>
-              <div className="mt-1 text-sm text-slate-600">{BRAND.serviceArea}</div>
-              <div className="mt-1 text-sm text-slate-600">
+              <div className="mt-1 text-sm text-cream">{BRAND.serviceArea}</div>
+              <div className="mt-1 text-sm text-cream">
                 {HOURS.summary}. {HOURS.sunday}
               </div>
-              <div className="mt-2 text-sm text-slate-700">
-                <LicenseTrust prefix={LICENSE_TRUST.en} />
+              <div className="mt-2 text-sm text-cream">
+                <LicenseTrust prefix={LICENSE_TRUST.en} tone="light" />
               </div>
             </div>
           </div>
@@ -34,17 +34,17 @@ export function SiteFooter() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 hover:text-slate-900"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-cream hover:text-gold-500"
                 >
                   {link.label}
                 </Link>
               ))}
             </nav>
-            <SocialLinks className="flex flex-wrap gap-x-4" />
-            <p className="text-sm text-slate-600">
+            <SocialLinks className="flex flex-wrap gap-x-4" tone="light" />
+            <p className="text-sm text-cream">
               Existing clients:{" "}
               <a
-                className="inline-flex min-h-11 items-center font-semibold text-slate-900 underline"
+                className="inline-flex min-h-11 items-center font-semibold text-gold-500 underline decoration-gold-500/60 underline-offset-2 hover:text-gold-100"
                 href={JOBBER.clientHubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -56,7 +56,7 @@ export function SiteFooter() {
             </p>
           </div>
         </div>
-        <div className="mt-6 text-xs text-slate-500">
+        <div className="mt-6 text-xs text-cream">
           © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
         </div>
       </div>

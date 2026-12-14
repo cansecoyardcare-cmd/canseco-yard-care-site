@@ -9,7 +9,7 @@ export function Badge({ children, className = "" }: { children: ReactNode; class
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-left text-xs font-medium leading-5 text-slate-700 shadow-sm",
+        "inline-flex max-w-full items-center rounded-full border border-gold-600/40 bg-gold-500 px-3 py-1 text-left text-xs font-semibold leading-5 text-forest-950 shadow-sm",
         className,
       )}
     >
@@ -20,7 +20,7 @@ export function Badge({ children, className = "" }: { children: ReactNode; class
 
 export function Card({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("rounded-2xl border border-slate-200 bg-white shadow-sm", className)}>
+    <div className={cn("rounded-2xl border border-slate-200 bg-white text-ink shadow-sm", className)}>
       {children}
     </div>
   );
@@ -42,7 +42,7 @@ export function Button({
   href?: string;
   onClick?: () => void;
   children: ReactNode;
-  variant?: "solid" | "outline";
+  variant?: "solid" | "outline" | "gold";
   className?: string;
   type?: "button" | "submit";
   disabled?: boolean;
@@ -50,11 +50,13 @@ export function Button({
   rel?: string;
 }) {
   const base =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-60";
-  const styles =
-    variant === "solid"
-      ? "bg-emerald-600 text-white hover:bg-emerald-700"
-      : "border border-slate-200 bg-white text-slate-900 hover:bg-slate-50";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  const styles = {
+    solid: "bg-forest-700 text-white hover:bg-forest-900 focus-visible:ring-forest-700",
+    outline:
+      "border border-slate-200 bg-white text-forest-950 hover:bg-cream focus-visible:ring-forest-700",
+    gold: "bg-gold-500 text-forest-950 hover:bg-gold-600 focus-visible:ring-cream focus-visible:ring-offset-forest-950",
+  }[variant];
 
   if (as === "a") {
     return (

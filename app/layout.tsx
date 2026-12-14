@@ -82,11 +82,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
         <GoogleAnalytics />
-        <div className="min-h-screen bg-slate-50 text-slate-900">
-          <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-            <div className="absolute left-1/2 top-[-10rem] h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-emerald-200/50 blur-3xl" />
-            <div className="absolute right-[-10rem] top-[20rem] h-[24rem] w-[24rem] rounded-full bg-sky-200/40 blur-3xl" />
-          </div>
+        <div className="min-h-screen bg-cream text-ink">
           <SiteHeader />
           {children}
           <SiteFooter />
